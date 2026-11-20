@@ -4,3 +4,7 @@ duckdb>=1.0
 pyarrow>=14.0
 huggingface_hub>=0.23
 pytest>=7.0
+scikit-learn
+statsmodels
+matplotlib
+seaborn
