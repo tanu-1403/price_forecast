@@ -1,0 +1,22 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203174208
+Username: DESKTOP-O5N57OR\DELL
+RunAs User: DESKTOP-O5N57OR\DELL
+Configuration Name: 
+Machine: DESKTOP-O5N57OR (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\DELL\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 52136
+PSVersion: 5.1.19041.7844
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.7844
+BuildVersion: 10.0.19041.7844
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\terminal_session_2026-12-03.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Get-History | Format-List * | Out-File ".\powershell_command_history.txt" -Encoding utf8
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B

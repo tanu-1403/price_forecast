@@ -1,0 +1,50 @@
+﻿
+
+Id                 : 1
+CommandLine        : try { . "c:\Users\DELL\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\reso
+                     urces\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1
+                     " } catch {}
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:23:02
+EndExecutionTime   : 03-12-2026 17:23:12
+
+Id                 : 2
+CommandLine        : git status
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:25:31
+EndExecutionTime   : 03-12-2026 17:25:35
+
+Id                 : 3
+CommandLine        : git add .
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:26:00
+EndExecutionTime   : 03-12-2026 17:26:04
+
+Id                 : 4
+CommandLine        : git commit -m "data secured"
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:26:43
+EndExecutionTime   : 03-12-2026 17:26:47
+
+Id                 : 5
+CommandLine        : (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\User
+                     s\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast\venv\Scripts\Ac
+                     tivate.ps1)
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:27:23
+EndExecutionTime   : 03-12-2026 17:27:34
+
+Id                 : 6
+CommandLine        : git push
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:28:44
+EndExecutionTime   : 03-12-2026 17:34:45
+
+Id                 : 7
+CommandLine        : Start-Transcript -Path ".\terminal_session_2026-12-03.txt" -Append
+ExecutionStatus    : Completed
+StartExecutionTime : 03-12-2026 17:42:01
+EndExecutionTime   : 03-12-2026 17:42:08
+
+
+
