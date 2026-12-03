@@ -135,6 +135,7 @@ def save_raw(payload, market_id, commodity, retrieved_at):
     return path
 
 
+
 def normalize(
     payload,
     market_id,
@@ -171,6 +172,25 @@ def normalize(
             or "Unknown"
         ).strip()
 
+        raw_unit = str(record.get("unitOfPrice") or "").strip()
+
+        # Skip records explicitly marked as non-reporting.
+        if raw_unit.upper() == "NR":
+            log.info(
+                "Skipping non-reporting record: market=%s, commodity=%s",
+                market_id, commodity
+            )
+            continue
+
+        # Accept only the unit verified in the pilot.
+        if raw_unit.lower() != "rs./quintal".lower():
+            log.warning(
+                "Skipping record with unsupported price unit %r: "
+                "market=%s, variety=%s",
+                raw_unit, market_id, variety
+            )
+            continue
+
         for date, value in record.items():
 
             try:
@@ -187,6 +207,15 @@ def normalize(
                     price = float(
                         str(value).replace(",", "").strip()
                     )
+
+                    if price <= 0:
+                        log.warning(
+                            "Invalid non-positive price %r on %s "
+                            "for market %s",
+                            value, date, market_id
+                        )
+                        price = None
+
                 except (TypeError, ValueError):
                     log.warning(
                         "Unrecognized value %r on %s",
@@ -269,10 +298,17 @@ def append_rows(rows):
     return len(new_rows)
 
 
-def collect_market(market_id, market_name, commodities):
+
+def collect_market(
+    market_id,
+    market_name,
+    commodities,
+    return_details=False,
+):
     """Collect selected commodities for one market."""
 
     total_new = 0
+    total_usable = 0
 
     for index, commodity in enumerate(commodities):
 
@@ -286,7 +322,7 @@ def collect_market(market_id, market_name, commodities):
         commodity_id = COMMODITIES[commodity]
 
         retrieved_at = datetime.now().astimezone().isoformat(
-            timespec="seconds"
+            timespec="microseconds"
         )
 
         log.info(
@@ -322,9 +358,16 @@ def collect_market(market_id, market_name, commodities):
         )
 
         total_new += added
+        total_usable += usable
 
         if index < len(commodities) - 1:
             time.sleep(2)
+
+    if return_details:
+        return {
+            "new_rows": total_new,
+            "usable_prices": total_usable,
+        }
 
     return total_new
 
