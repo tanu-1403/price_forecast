@@ -1,0 +1,430 @@
+market_id,agmarknet_market_name,district_id,historical_market_name,historical_district_original,canonical_district,mapping_status,mapping_note
+2137,PACHORA(BHADGAON),353.0,Pachora (Bhadgaon) | Pachora (Bhadgaon) APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2162,AGRICALTUR PRODUCE MARKET COMMITEE SUB YARD ANSING,372.0,Washim (Ansing),Washim,Washim,MANUAL_ALIAS_MATCH,"Approved manual alias after market-name, location and historical-panel review. Commodity eligibility remains separate."
+1349,APMC  Chimur,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+153,APMC  Latur,355.0,Latur,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1933,APMC  Rajura,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1280,APMC  VASAI,371.0,Vasai,Thane,Thane,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1296,APMC  Yawal,353.0,Yawal | Yawal APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1925,APMC APMC Bori Arab,374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2048,APMC Aarni,374.0,Aarni,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1901,APMC Aatpadi,367.0,Aatpadi,Sangli,Sangli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+570,APMC Achalpur,340.0,Achalpur | Achalpur APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1937,APMC Aheri,349.0,Aheri,Gadchiroli,Gadchiroli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+145,APMC Ahilyanagar,338.0,Ahmednagar,Ahmednagar,Ahmednagar,MANUAL_ALIAS_MATCH,Manual spelling/administrative-name alias; historical market and district checked against panel.
+1652,APMC Ahmedpur,355.0,Ahmedpur | Ahmedpur APMC,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1912,APMC Akhadabalapur,351.0,Akhadabalapur,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1636,APMC Akkalkot,369.0,Akkalkot,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1898,APMC Akkalkuwa,360.0,Akkalkuwa | Akkalkuwa APMC,Nandurbar,Nandurbar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1637,APMC Akluj,369.0,Akluj | Akluj APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+146,APMC Akola,339.0,Akola | Akola APMC,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1601,APMC Akole,338.0,Akole,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1207,APMC Akot,339.0,Akot | Akot APMC,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1276,APMC Alibagh,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+546,APMC Amalner,353.0,Amalner | Amalner APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+147,APMC Amarawati,340.0,Amarawati | Amarawati APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1650,APMC Ambad (Vadigodri),352.0,Ambad (Vadigodri),Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1363,APMC Ambejogai,342.0,Ambejaogai,Beed,Beed,MANUAL_ALIAS_MATCH,Manual spelling/administrative-name alias; historical market and district checked against panel.
+578,APMC Amgaon,350.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+571,APMC Anajngaon,340.0,Anajngaon | Anajngaon APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+579,APMC Arjuni Morgaon,350.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1642,APMC Armori,349.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1358,APMC Arvi,373.0,Arvi,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1941,APMC Ashti,373.0,Ashti | Ashti APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2045,APMC Ashti(Jalna),352.0,Ashti (Jalna),Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1949,APMC Aurad Shahajani,355.0,Aurad Shahajani | Aurad Shahajani APMC,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1946,APMC Ausa,355.0,Ausa | Ausa APMC,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+560,APMC BHOKARDAN,352.0,Bhokardan | Bhokardan APMC,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1929,APMC Babhulgaon,374.0,Babhulgaon,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2155,APMC Badnapur,352.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1327,APMC Balapur,339.0,Balapur | Balapur APMC,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+552,APMC Baramati,364.0,Baramati | Baramati APMC,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+167,APMC Barshi,369.0,Barshi | Barshi APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1916,APMC Barshi Takli,339.0,Barshi Takli,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1913,APMC Basmat,351.0,Basmat,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+559,APMC Beed,342.0,Beed | Beed APMC,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1935,APMC Bhadrawati,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1208,APMC Bhandara,343.0,Bhandara | Bhandara APMC,Bhandara,Bhandara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1279,APMC Bhivandi,746.0,Bhivandi,Thane,Thane,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1354,APMC Bhiwapur,358.0,Bhiwapur | Bhiwapur APMC,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+562,APMC Bhokar,359.0,Bhokar,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1959,APMC Bhoom,347.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1899,APMC Bhor,364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1290,APMC Bhusaval,353.0,Bhusaval,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1291,APMC Bodwad,353.0,Bodwad,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1348,APMC Brahmpuri,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2160,APMC Buldhana,344.0,Buldhana | Buldhana APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1948,APMC Chakur,355.0,Chakur,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+547,APMC Chalisgaon,353.0,Chalisgaon | Chalisgaon APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1647,APMC Chamorshi,349.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+580,APMC Chandrapur,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1329,APMC Chandur Bazar,340.0,Chandur Bazar | Chandur Bazar APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1918,APMC Chandur Railway,340.0,Chandur Railway,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+550,APMC Chandwad,361.0,Chandvad,Nashik,Nashik,MANUAL_ALIAS_MATCH,Manual spelling/administrative-name alias; historical market and district checked against panel.
+557,APMC Chattrapati Sambhajinagar,346.0,Chattrapati Sambhajinagar | Chattrapati Sambhajinagar APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+572,APMC Chikali,344.0,Chikali | Chikali APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+548,APMC Chopda,353.0,Chopada,Jalgaon,Jalgaon,MANUAL_ALIAS_MATCH,Manual spelling/administrative-name alias; historical market and district checked against panel.
+1309,APMC Dahivadi,368.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1337,APMC Darwha,374.0,Darwha,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1638,APMC Daryapur,340.0,Daryapur,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+563,APMC Deglur,359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1646,APMC Deoulgaon Raja,344.0,Deoulgaon Raja | Deoulgaon Raja APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1895,APMC Devala,361.0,Devala | Devala APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3455,APMC Devani,355.0,Devani,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2041,APMC Dhadgaon,360.0,Dhadgaon | Dhadgaon APMC,Nandurbar,Nandurbar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1639,APMC Dhamngaon-Railway,340.0,Dhamngaon-Railway,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1292,APMC Dharangaon,353.0,Dharangaon | Dharangaon APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1655,APMC Dharashiv,347.0,Dharashiv,Dharashiv | Murum,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match. Historical Murum label canonicalized to Dharashiv.
+1206,APMC Dharmabad,359.0,Dharmabad,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1919,APMC Dharni,340.0,Dharni | Dharni APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+149,APMC Dhule,348.0,Dhule | Dhule APMC,Dhule,Dhule,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+575,APMC Digras,374.0,Digras | Digras APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1300,APMC Dindori,361.0,Dindori,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+545,APMC Dondaicha,348.0,Dondaicha | Dondaicha APMC,Dhule,Dhule,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1305,APMC Dound,364.0,Dound | Dound APMC,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3141,APMC Dudhani,369.0,Dudhani | Dudhani APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1906,APMC Fulmbri,346.0,Fulmbri | Fulmbri APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+581,APMC Gadchiroli,349.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1302,APMC Gadhinglaj,354.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1324,APMC Gangakhed,363.0,Gangakhed | Gangakhed APMC,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1319,APMC Gangapur,346.0,Gangapur | Gangapur APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1364,APMC Gevrai,342.0,Gevrai | Gevrai APMC,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2046,APMC Ghansawangi,352.0,Ghansawangi,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1338,APMC Ghatanji,374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1653,APMC Ghoti,361.0,Ghoti,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1361,APMC Gondiya,350.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1352,APMC Gondpimpri,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1943,APMC Goregaon,350.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1368,APMC Hadgaon,359.0,Hadgaon,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1955,APMC Himayatnagar,359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+170,APMC Hinganghat,373.0,Hinganghat | Hinganghat APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3452,APMC Hingna,358.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+565,APMC Hingoli,351.0,Hingoli | Hingoli APMC,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1118,APMC Indapur,364.0,Indapur,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1308,APMC Islampur,367.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3453,APMC Jafrabad,352.0,Jafrabad | Jafrabad APMC,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+150,APMC Jalana,352.0,Jalana | Jalana APMC,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+151,APMC Jalgaon,353.0,Jalgaon | Jalgaon APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+573,APMC Jalgaon(Jamod),344.0,Jalgaon (Jamod),Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2705,APMC Jalkot,355.0,Jalkot,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1282,APMC Jamkhed,338.0,Jamkhed | Jamkhed APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1293,APMC Jamner,353.0,Jamner,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1915,APMC Jawala-Bajar,351.0,Jawala-Bajar,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1904,APMC Jawali,368.0,Jawali,Satara,Satara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+566,APMC Jintur,363.0,Jintur | Jintur APMC,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1306,APMC Junnar,364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1365,APMC Kada,342.0,Kada,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1367,APMC Kaij,342.0,Kaij | Kaij APMC,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1931,APMC Kalamb,374.0,Kalamb | Kalamb APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1599,APMC Kalamb (Dharashiv),347.0,Kalamb (Dharashiv) | Kalamb (Dharashiv) APMC,Dharashiv,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1657,APMC Kalamnuri,351.0,Kalamnuri,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1355,APMC Kalmeshwar,358.0,Kalmeshwar | Kalmeshwar APMC,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1298,APMC Kalvan,361.0,Kalvan | Kalvan APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+169,APMC Kalyan,746.0,Kalyan | Kalyan APMC,Thane,Thane,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3142,APMC Kamthi,358.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1369,APMC Kandhar,359.0,Kandhar | Kandhar APMC,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1320,APMC Kannad,346.0,Kannad | Kannad APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1310,APMC Karad,368.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+568,APMC Karanja,372.0,Karanja | Karanja APMC,Washim,Washim,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1297,APMC Karjat,338.0,Karjat | Karjat APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1277,APMC Karjat(Raigad),365.0,Karjat (Raigad),Raigad,Raigad,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1316,APMC Karmala,369.0,Karmala | Karmala APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1356,APMC Katol,358.0,Katol | Katol APMC,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1884,APMC Khalapur (Shil-Phata),365.0,Khalapur (Shil-Phata),Raigad,Raigad,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+148,APMC Khamgaon,344.0,Khamgaon | Khamgaon APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+165,APMC Khed,364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2044,APMC Khultabad,346.0,Khultabad,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1944,APMC Kille Dharur,342.0,Kille Dharur | Kille Dharur APMC,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1951,APMC Kinwat,359.0,Kinwat,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+152,APMC Kolhapur,354.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1283,APMC Kopargaon,338.0,Kopargaon | Kopargaon APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1311,APMC Koregaon,368.0,Koregaon,Satara,Satara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1936,APMC Korpana,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1317,APMC Kurdwadi,369.0,Kurdwadi | Kurdwadi APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1346,APMC Lakhandur,343.0,Lakhandur,Bhandara,Bhandara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1347,APMC Lakhani,343.0,Lakhani,Bhandara,Bhandara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+161,APMC Lasalgaon,361.0,Lasalgaon | Lasalgaon APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1321,APMC Lasur Station,346.0,Lasur Station | Lasur Station APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1370,APMC Loha,359.0,Loha | Loha APMC,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+554,APMC Lonand,368.0,Lonand,Satara,Satara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1332,APMC Lonar,344.0,Lonar | Lonar APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1885,APMC Mahad,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1339,APMC Mahagaon,374.0,Mahagaon,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1956,APMC Mahur,359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1648,APMC Majalgaon,342.0,Majalgaon | Majalgaon APMC,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+158,APMC Malegaon,361.0,Malegaon | Malegaon APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1932,APMC Malegaon(Washim),372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+574,APMC Malkapur,344.0,Malkapur | Malkapur APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+553,APMC Manchar,364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1938,APMC Mandhal,358.0,Mandhal,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1318,APMC Mangal Wedha,369.0,Mangal Wedha | Mangal Wedha APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1886,APMC Mangaon,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1343,APMC Mangrulpeer,372.0,Mangrulpeer | Mangrulpeer APMC,Washim,Washim,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+551,APMC Manmad,361.0,Manmad | Manmad APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1344,APMC Manora,372.0,Manora | Manora APMC,Washim,Washim,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1907,APMC Mantha,352.0,Mantha | Mantha APMC,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1325,APMC Manwat,363.0,Manwat,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1926,APMC Maregoan,374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3461,APMC Mauda,358.0,Mauda,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1333,APMC Mehekar,344.0,Mehekar | Mehekar APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1905,APMC Mohol,369.0,Mohol | Mohol APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1330,APMC Morshi,340.0,Morshi | Morshi APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1922,APMC Motala,344.0,Motala | Motala APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1952,APMC Mudkhed,359.0,Mudkhed,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1953,APMC Mukhed,359.0,Mukhed,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1350,APMC Mul,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+154,APMC Mumbai,356.0,Mumbai | Mumbai APMC,Mumbai,Mumbai,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1889,APMC Murbad,746.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+569,APMC Murtizapur,339.0,Murtizapur | Murtizapur APMC,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1887,APMC Murud,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1600,APMC Murum,347.0,Murum | Murum APMC,Dharashiv,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1351,APMC Nagbhid,345.0,Nagbhid,Chandrapur,Chandrapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+155,APMC Nagpur,358.0,Nagpur | Nagpur APMC,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1371,APMC Naigaon,359.0,Naigaon,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3462,APMC Nampur,361.0,Nampur | Nampur APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+564,APMC Nanded,359.0,Nanded | Nanded APMC,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1299,APMC Nandgaon,361.0,Nandgaon | Nandgaon APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1920,APMC Nandgaon Khandeshwar,340.0,Nandgaon Khandeshwar,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1334,APMC Nandura,344.0,Nandura | Nandura APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+157,APMC Nandurbar,360.0,Nandurbar | Nandurbar APMC,Nandurbar,Nandurbar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1357,APMC Narkhed,358.0,Narkhed,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+160,APMC Nasik,361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1896,APMC Navapur,360.0,Navapur,Nandurbar,Nandurbar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1927,APMC Ner Parasopant,374.0,Ner Parasopant,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1649,APMC Newasa,338.0,Newasa | Newasa APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1947,APMC Nilanga,355.0,Nilanga | Nilanga APMC,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1307,APMC Nira,364.0,Nira,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+549,APMC Pachora,353.0,Pachora | Pachora APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1645,APMC Paithan,346.0,Paithan | Paithan APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1911,APMC Palam,363.0,Palam,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1890,APMC Palghar,371.0,Palghar | Palghar APMC,Thane,Thane,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1903,APMC Palus,367.0,Palus,Sangli,Sangli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1340,APMC Pandhakawada,374.0,Pandhakawada | Pandhakawada APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+555,APMC Pandharpur,369.0,Pandharpur,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1631,APMC Panvel,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1960,APMC Paranda,347.0,Paranda | Paranda APMC,Dharashiv,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+567,APMC Parbhani,363.0,Parbhani | Parbhani APMC,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1366,APMC Parli Vaijnath,342.0,Parali Vaijyanath,Beed,Beed,MANUAL_ALIAS_MATCH,Manual spelling/administrative-name alias; historical market and district checked against panel.
+1894,APMC Parner,338.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1294,APMC Parola,353.0,Parola | Parola APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1940,APMC Parshiwani,358.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1323,APMC Partur,352.0,Partur | Partur APMC,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1658,APMC Patan,368.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1284,APMC Pathardi,338.0,Pathardi | Pathardi APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1909,APMC Pathari,363.0,Pathari,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1945,APMC Patoda,342.0,Patoda,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1917,APMC Patur,339.0,Patur,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1643,APMC Pavani,343.0,Pavani | Pavani APMC,Bhandara,Bhandara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1888,APMC Pen,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1312,APMC Phaltan,368.0,Phaltan | Phaltan APMC,Satara,Satara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+162,APMC Pimpalgaon Baswant,361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3456,APMC Pombhurna,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1359,APMC Pulgaon,373.0,Pulgaon | Pulgaon APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+164,APMC Pune,364.0,Pune | Pune APMC,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1908,APMC Purna,363.0,Purna,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1341,APMC Pusad,374.0,Pusad | Pusad APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2039,APMC Rahata,338.0,Rahata | Rahata APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1634,APMC Rahuri,338.0,Rahuri | Rahuri APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1928,APMC Ralegaon,374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1939,APMC Ramtek,358.0,Ramtek,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1651,APMC Ratnagiri (Nachane),366.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1295,APMC Raver,353.0,Raver | Raver APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1950,APMC Renapur,355.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1345,APMC Risod,372.0,Risod,Washim,Washim,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1278,APMC Roha,365.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3459,APMC Sadak Arjuni,350.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1326,APMC Sailu,363.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1288,APMC Sakri,348.0,Sakri | Sakri APMC,Dhule,Dhule,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1942,APMC Samudrapur,373.0,Samudrapur,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+813,APMC Sangamner,338.0,Sangamner | Sangamner APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+166,APMC Sangli,367.0,Sangli | Sangli APMC,Sangli,Sangli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+556,APMC Sangola,369.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1335,APMC Sangrampur,344.0,Sangrampur,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1633,APMC Satana,361.0,Satana | Satana APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1313,APMC Satara,368.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1353,APMC Savali,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+582,APMC Savner,358.0,Savner | Savner APMC,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1914,APMC Sengoan,351.0,Sengoan,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1301,APMC Shahada,360.0,Shahada | Shahada APMC,Nandurbar,Nandurbar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1891,APMC Shahapur,746.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1336,APMC Shegaon,344.0,Shegaon | Shegaon APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1285,APMC Shevgaon,338.0,Shevgaon | Shevgaon APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3454,APMC Shirala,367.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1289,APMC Shirpur,348.0,Shirpur | Shirpur APMC,Dhule,Dhule,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1654,APMC Shirur,364.0,Shirur | Shirur APMC,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1286,APMC Shrigonda,338.0,Shrigonda,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1287,APMC Shrirampur,338.0,Shrirampur | Shrirampur APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+558,APMC Sillod,346.0,Sillod | Sillod APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1934,APMC Sindevahi,345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1892,APMC Sindhudurg,370.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1360,APMC Sindi,373.0,Sindi | Sindi APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1924,APMC Sindkhed Raja,344.0,Sindkhed Raja | Sindkhed Raja APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1644,APMC Sinner,361.0,Sinner | Sinner APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3464,APMC Sironcha,349.0,Sironcha,Gadchiroli,Gadchiroli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+168,APMC Solapur,369.0,Solapur | Solapur APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2047,APMC Sonpeth,363.0,Sonpeth | Sonpeth APMC,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2040,APMC Suragana,361.0,Suragana,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1910,APMC Tadkalas,363.0,Tadkalas | Tadkalas APMC,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1900,APMC Talegaon Dabhade Tal Mawal Dist Pune,364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1897,APMC Taloda,360.0,Taloda | Taloda APMC,Nandurbar,Nandurbar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1640,APMC Tasgaon,367.0,Tasgaon | Tasgaon APMC,Sangli,Sangli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1328,APMC Telhara,339.0,Telhara | Telhara APMC,Akola,Akola,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1362,APMC Tiroda,350.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1921,APMC Tiwasa,340.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1961,APMC Tuljapur,347.0,Tuljapur | Tuljapur APMC,Dharashiv,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1117,APMC Tumsar,343.0,Tumsar | Tumsar APMC,Bhandara,Bhandara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+561,APMC Udgir,355.0,Udgir,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1281,APMC Ulhasnagar,746.0,Ulhasnagar | Ulhasnagar APMC,Thane,Thane,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+156,APMC Umared,358.0,Umared | Umared APMC,Nagpur,Nagpur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1962,APMC Umarga,347.0,Umarga,Dharashiv,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1954,APMC Umari,359.0,Umari | Umari APMC,Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1342,APMC Umarkhed,374.0,Umarkhed | Umarkhed APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3458,APMC Umrane,361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1304,APMC Vadgaonpeth,354.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1314,APMC Vaduj,368.0,Vaduj | Vaduj APMC,Satara,Satara,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3140,APMC Vadvani,342.0,Vadvani | Vadvani APMC,Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1315,APMC Vai,368.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1322,APMC Vaijpur,346.0,Vaijpur | Vaijpur APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+576,APMC Vani,374.0,Vani | Vani APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1641,APMC Varora,345.0,Varora,Chandrapur,Chandrapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1331,APMC Varud,340.0,Varud | Varud APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1902,APMC Vita,367.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1635,APMC Wardha,373.0,Wardha | Wardha APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2053,APMC Washi (Dharashiv),347.0,Washi (Dharashiv),Dharashiv,Dharashiv,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+577,APMC Yavatmal,374.0,Yeotmal,Yavatmal,Yavatmal,MANUAL_ALIAS_MATCH,Manual spelling/administrative-name alias; historical market and district checked against panel.
+159,APMC Yeola,361.0,Yeola | Yeola APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+1930,APMC ZariZamini,374.0,ZariZamini,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4022,"Acf Agro Marketing, Malkapur, Dist Buldhana",344.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3992,"Adarsh Krishi Bazar, Dist Hingoli",351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1632,Agriculture Produce Market Committee Washim,372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3447,Akola(Borgaon Manju),339.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2704,Amrawati(Frui & Veg. Market),340.0,Amrawati (Frui & Veg. Market),Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3984,"Arihant Krishi Utpan Bazar Pvt Ltd, Wardha",373.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2164,Armori(Desaiganj),349.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2166,Ashti(Karanja),373.0,Ashti (Karanja) | Ashti (Karanja) APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4016,"Balaji Krushi Bazar, Dist Washim",372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3986,"Balaji Krushi Market, Tal Zari Zamni, Dist Yeotmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4014,"Baphana Agro Market Inc, Niphad, Nashik",361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2151,Barshi(Vairag),369.0,Barshi (Vairag) | Barshi (Vairag) APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3138,Basmat(Kurunda),351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4026,"Bhagyoday Cotton And Agri Market, Vaijapur, Chattrapati Sambhajinagar",346.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2154,Bhokardan(Pimpalgaon Renu),352.0,Bhokardan (Pimpalgaon Renu) | Bhokardan (Pimpalgaon Renu) APMC,Jalna,Jalna,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2134,Bodwad(Varangaon),353.0,Bodwad (Varangaon),Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3463,Bori,363.0,Bori,Parbhani,Parbhani,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4010,"Bsk Krishi Bazar Private Limited, Mehkar, Dist Buldhana",344.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1923,Buldhana(Dhad),344.0,Buldhana (Dhad) | Buldhana (Dhad) APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2163,Chandrapur(Ganjwad),345.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4027,"Cottoncity Agro Foods Pvt Ltd, Dist Yavatmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1893,Dahanu APMC,371.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3977,"Dand Brothers Agro Product Pvt Ltd, Malkapur, Dist Buldhana",344.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2050,Deglur(Hanegaon),359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4008,"Deulgaon Raja Balaji Agro Marketing Pvt Market, Deulgaon Raja, Dist Buldhana",344.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2141,Dindori(Vani),361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2133,Dondaicha (Sindhkheda),348.0,Dondaicha (Sindhkheda) | Dondaicha (Sindhkheda) APMC,Dhule,Dhule,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4020,"Gajanaan Krushi Bazar, Kalmunri, Dist Hingoli",351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4017,"Gajanan Krushi Utpanna Bazar (India) Pvt Ltd, Basmat, Dist Hingoli",351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3975,"Gopal Krishna Agro Product Pvt Ltd, Tal Jamner, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3971,Govardhan Farm Produce Market Pvt Ltd Tal Chopda  Dist Jalgaon,353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2168,Hadgaon(Tamsa),359.0,Hadgaon (Tamsa),Nanded,Nanded,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4023,"Hari Har Khajagi Bazar Parisar, Gangakhed, Dist Parbhani",363.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3998,"Hinganghat Infrastructure Pvt Ltd, Hinganghat, Dist Wardha",373.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2156,Hingoli(Kanegoan Naka),351.0,Hingoli (Kanegoan Naka) | Hingoli (Kanegoan Naka) APMC,Hingoli,Hingoli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2145,Indapur(Bhigwan),364.0,Indapur (Bhigwan),Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3134,Indapur(Nimgaon Ketki),364.0,Indapur (Nimgaon Ketki) | Indapur (Nimgaon Ketki) APMC,Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3974,"J S K Agro Market Produce Pvt Ltd, Dharangaon, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3987,"Jagdamba Agrocare Pvt Ltd, Pandharkawada, Dist Yeotmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4030,"Jai Gajanan Krushi Bazar, Washim",372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2158,Jalgaon Jamod(Aasalgaon),344.0,Jalgaon Jamod (Aasalgaon) | Jalgaon Jamod (Aasalgaon) APMC,Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2135,Jalgaon(Masawat),353.0,Jalgaon (Masawat) | Jalgaon (Masawat) APMC,Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2136,Jamner(Neri),353.0,Jamner (Neri),Jalgaon,Jalgaon,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4029,"Janata Agri Market (DLS Agro Infrastructure Pvt Ltd), Dist Dhule",348.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4012,"Jaykissan Krushi Uttpan Khajgi Bazar, Khamgaon, Dist Buldhana",344.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3128,Junnar(Alephata),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3129,Junnar(Bhlhe),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3130,Junnar(Narayangaon),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2146,Junnar(Otur),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3979,KISAN MARKET YARD,374.0,Kisan Market Yard | Kisan Market Yard APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3136,Kada(Ashti),342.0,Kada (Ashti),Beed,Beed,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4013,"Kai Madhavrao Pawar Khajgi Krushi Utappan Bazar, Georai, Dist Beed",342.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3133,Kalyan(Cattle Market),746.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2129,Karjat(Rashin),338.0,Karjat (Rashin) | Karjat (Rashin) APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3973,"Keshranand Cottex Pvt Agro, Dondicha, Dist Dhule",348.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2147,Khed(Chakan),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3989,"Kisan Seva Private Market, Tal Gangapur, Dist Chattrapati Sambhajinagar",346.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2143,Kolhapur(Laxmipuri),354.0,Kolhapur (Laxmipuri) | Kolhapur (Laxmipuri) APMC,Kolhapur,Kolhapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2144,Kolhapur(Malkapur),354.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4011,"Krushna Krishi Bazar, Washim",372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2152,Kurdwadi(Modnimb),369.0,Kurdwadi (Modnimb) | Kurdwadi (Modnimb) APMC,Solapur,Solapur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2139,Lasalgaon(Niphad),361.0,Lasalgaon (Niphad) | Lasalgaon (Niphad) APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3448,Lasalgaon(Vinchur),361.0,Lasalgaon (Vinchur) | Lasalgaon (Vinchur) APMC,Nashik,Nashik,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4009,"Late Vasantraoji Dandale Khajgi Krushi Bazar, Tal Balapur, Dist Akola",339.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2167,Latur(Murud),355.0,Latur (Murud) | Latur (Murud) APMC,Latur,Latur,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3980,"Laxmi Krushi Utpanna Khjgi Bajar, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3996,"Laxmi-Sopan Agriculture Produce Marketing Co Ltd, Barshi, Dist Solapur",369.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3983,"M/S Kalpana Agri Commodities Marketing, Nagpur",358.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4004,"Maharaja Agresen Pvt Krushi Utappan Bazar Samati, Dist Buldhana",344.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3976,"Maharashtra Agriculture Farm Produce Pvt Market Yard, Tal Sillod, Dist Chattrapati Sambhajinagar",346.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4015,"Mahavir Agri Market, Pachora, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3985,"Mahavir Agriculture Produce Market Company Pvt Ltd, Talegaon, Yeotmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3978,"Mahavira Agricare Pvt Ltd, Lalguda, Wani, Dist Yevatmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4018,"Mahesh Krushi Utpanna Bazar, Digras, Dist Yeotmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4037,"Malharshree Khajgi Krushi Utpann Bajar, Chandanpuri Tal Malegaon, Nashik",361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4036,"Mankameshwr Fpc Sanchalit Mankameshwar Khajagi Krushi Utpanna Bajar Ltd, Nifad Nashik",361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4000,"Marathawada Shetkari Khajgi Bazar Parisar, Vasmat, Dist Hingoli",351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3137,Mukhed(Mukkambad),359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2128,Mumbai- Fruit Market,356.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2127,Mumbai- Thane Market,356.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2703,Mumbai-Onion & Potato Market,356.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4001,"N.N.Mundhada Agriculture Market Produce, Dist Washim",372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3970,"NCDEX Spot Exchange, Dist Mumbai",356.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+1957,Naigaon(Kuntur),359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2140,Nashik(Devlali),361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4031,"Navratna Krushi Utpanna Khajgi Bazar Llp, Tal Degloor, Dist Nanded",359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2708,Newasa(Ghodegaon),338.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2706,Nira(Saswad),364.0,Nira (Saswad),Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4025,"Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar",338.0,Om Chaitanya Multistate Agro Purpose CoOp Society,Ahmednagar,Ahmednagar,MANUAL_ALIAS_MATCH,"Approved manual alias after market-name, location and historical-panel review. Commodity eligibility remains separate."
+3135,Partur(Vatur),352.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3993,"Perfect Krishi Market Yard Pvt Ltd, Dist Nashik",361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4028,"Perfect Krushi Market Yard, Tal Madha, Dist Solapur",369.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2142,Pimpalgaon Baswant(Saykheda),361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4003,"Prasanna Krushi Market, Tal Parnet, Dist Ahilyanagar",338.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4034,"Pratap Nana Mahale Khajgi Krushi Uttpana Bazar, Samati-Dhule",348.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4035,"Premium Krushi Utpanna Bazar, Nashik",361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2149,Pune(Khadiki),364.0,Pune (Khadiki),Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3449,Pune(Manjri),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3450,Pune(Moshi),364.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2148,Pune(Pimpri),364.0,Pune (Pimpri),Pune,Pune,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2707,Rahuri(Songaon),338.0,Rahuri (Songaon),Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2130,Rahuri(Vambori),338.0,Rahuri (Vambori) | Rahuri (Vambori) APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3995,"Ramdev Krushi Bazaar, Digras road, Manora, Dist Washim",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3999,"Rangrao Patil Krushi Utpanna Khajgi Bazar (Llp), Udgir, Dist Latur",355.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2138,Raver(Savda),353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4021,"Renukadevi Private Market Yard, Dist Yavatmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3994,"Sai Agro Infratrade Pvt Agri Market, Dist Wardha",373.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4006,"Samartha Krushi Bajar Pvt Ltd, Dist Parbhani",363.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3988,"Sanghavi Agriculture Marketing & Processing Pvt Ltd Tal Pachora, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2710,Sangli(Miraj),367.0,Sangli (Miraj) | Sangli (Miraj) APMC,Sangli,Sangli,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2150,"Sangli(Phale, Bhajipala Market)",367.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2159,Sangrampur(Varvatbakal),344.0,Sangrampur (Varvatbakal),Buldhana,Buldhana,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4007,"Sant Namdev Krushi Bazar, Tal Sengaon Dist Hingoli",351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3981,"Shantilal Jain Agro Produce Market Pvt Ltd, Bodwad, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3997,"Shekari Krushi Khajgi Bazar, Arni, Dist Yavatmal",374.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3991,"Shetkari Khajgi Bajar Parisar, Tal Bhokar, Dist Nanded",359.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4032,"Shetkari Krushi Bazar, Tal Manora, Dist Washim",372.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3972,Shetkari Krushi Utapanna Bazar Roshankheda Tal Varud Dist Amravati,340.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2131,Shevgaon(Bodhegaon),338.0,Shevgaon (Bodhegaon) | Shevgaon (Bodhegaon) APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+4038,Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati-Abhona-Kalwan,361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4024,"Shree Sairaj Krushi Market, Dist Ahilyanagar",338.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4019,"Shree Salasar Krushi Bazar, Dist Parbhani",363.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4005,"Shri Gajanan Maharaj Khajagi Krushi Utpanna Bazar, Akot, Dist Akola",339.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4033,"Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik",361.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2709,Shrigonda(Ghogargaon),338.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+2132,Shrirampur(Belapur),338.0,Shrirampur (Belapur) | Shrirampur (Belapur) APMC,Ahmednagar,Ahmednagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2153,Sillod(Bharadi),346.0,Sillod (Bharadi) | Sillod (Bharadi) APMC,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2043,Sillod(Soygaon),346.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3139,Sindi (Selu),373.0,Sindi (Selu) | Sindi (Selu) APMC,Wardha,Wardha,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2161,Umarked(Danki),374.0,Umarked (Danki) | Umarked (Danki) APMC,Yavatmal,Yavatmal,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+2157,Varud(Rajura Bazar),340.0,Varud (Rajura Bazar) | Varud (Rajura Bazar) APMC,Amravati,Amravati,EXACT_NORMALIZED_MATCH,Exact normalized market-name match.
+3982,"Vijaya Agri Private Market, Jamner, Dist Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+3990,"Vitthal Krushi Utpanna Bazar Pvt Ltd, Washim",351.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.
+4002,"Yashika Agro Marketing, Tal Bhusawal, Jalgaon",353.0,,,,NO_HISTORICAL_MATCH,No exact normalized historical market-name match.

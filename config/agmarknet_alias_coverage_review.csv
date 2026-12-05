@@ -1,0 +1,18 @@
+market_id,agmarknet_market,candidate_historical_market,expected_district,commodity,observed_days,series_eligible,review_result,panel_rows,eligibility_values
+1632,Agriculture Produce Market Committee Washim,,Washim,,,,NO_CANDIDATE,,
+1959,APMC Bhoom,,Dharashiv,,,,NO_CANDIDATE,,
+2162,AGRICALTUR PRODUCE MARKET COMMITEE SUB YARD ANSING,Washim (Ansing),Washim,WHEAT,685.0,1.0,HISTORY_ELIGIBLE,3446.0,1.0
+3973,"Keshranand Cottex Pvt Agro, Dondicha, Dist Dhule",Dondaicha (Sindhkheda),Dhule,MAIZE,451.0,1.0,HISTORY_ELIGIBLE,3603.0,1.0
+3973,"Keshranand Cottex Pvt Agro, Dondicha, Dist Dhule",Dondaicha (Sindhkheda),Dhule,WHEAT,798.0,1.0,HISTORY_ELIGIBLE,3626.0,1.0
+3981,"Shantilal Jain Agro Produce Market Pvt Ltd, Bodwad, Dist Jalgaon",Shantilal Jain Agro,Jalgaon,MAIZE,16.0,0.0,HISTORY_NOT_ELIGIBLE,590.0,1.0
+3997,"Shekari Krushi Khajgi Bazar, Arni, Dist Yavatmal",Shekari Krushi Khajgi Bazar APMC,Yavatmal,WHEAT,3.0,0.0,HISTORY_NOT_ELIGIBLE,13.0,1.0
+4002,"Yashika Agro Marketing, Tal Bhusawal, Jalgaon",Yashika Agro Marketing,Jalgaon,MAIZE,17.0,0.0,HISTORY_NOT_ELIGIBLE,25.0,1.0
+4004,"Maharaja Agresen Pvt Krushi Utappan Bazar Samati, Dist Buldhana",Maharaja Agresen Private Krushi Utappan Bazar Sama,Buldhana,WHEAT,4.0,0.0,HISTORY_NOT_ELIGIBLE,187.0,1.0
+4010,"Bsk Krishi Bazar Private Limited, Mehkar, Dist Buldhana",BSK Krishi Bazar Private Ltd,Buldhana,WHEAT,168.0,0.0,HISTORY_NOT_ELIGIBLE,828.0,1.0
+4011,"Krushna Krishi Bazar, Washim",Krushna Krishi Bazar,Washim,WHEAT,4.0,0.0,HISTORY_NOT_ELIGIBLE,6.0,1.0
+4012,"Jaykissan Krushi Uttpan Khajgi Bazar, Khamgaon, Dist Buldhana",Jaykissan Krushi Uttpan Khajgi Bazar,Buldhana,MAIZE,47.0,0.0,HISTORY_NOT_ELIGIBLE,802.0,1.0
+4012,"Jaykissan Krushi Uttpan Khajgi Bazar, Khamgaon, Dist Buldhana",Jaykissan Krushi Uttpan Khajgi Bazar,Buldhana,WHEAT,1.0,0.0,HISTORY_NOT_ELIGIBLE,1.0,1.0
+4018,"Mahesh Krushi Utpanna Bazar, Digras, Dist Yeotmal","Mahesh Krushi Utpanna Bazar, Digras",Yavatmal,WHEAT,175.0,0.0,HISTORY_NOT_ELIGIBLE,853.0,1.0
+4025,"Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar",Om Chaitanya Multistate Agro Purpose CoOp Society,Ahmednagar,MAIZE,359.0,0.0,HISTORY_NOT_ELIGIBLE,852.0,1.0
+4025,"Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar",Om Chaitanya Multistate Agro Purpose CoOp Society,Ahmednagar,WHEAT,394.0,1.0,HISTORY_ELIGIBLE,851.0,1.0
+4038,Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati-Abhona-Kalwan,Shivsiddha Govind Producer Company Limited Sanchal,Nashik,MAIZE,64.0,0.0,HISTORY_NOT_ELIGIBLE,116.0,1.0

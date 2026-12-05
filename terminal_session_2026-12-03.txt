@@ -20,3 +20,5505 @@ Transcript started, output file is .\terminal_session_2026-12-03.txt
 ]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
 (venv) Get-History | Format-List * | Out-File ".\powershell_command_history.txt" -Encoding utf8
 ]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) git status
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) git add .
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) git commit -m "terminal"
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) git push
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) python -m src.run_live_collection --all-markets --commodities WHEAT MAIZE --resume --delay-seconds 5
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+report = Path("logs/live_collection_runs/collection_2026-12-03_detailed.csv")
+prices = Path("data/intermediate/agmarknet_live/live_variety_prices.csv")
+inventory = Path("data/external/agmarknet_maharashtra_markets.csv")
+
+r = pd.read_csv(report)
+p = pd.read_csv(prices)
+m = pd.read_csv(inventory)
+
+print("\n========== COLLECTION AUDIT ==========")
+print("Tasks recorded:", len(r))
+print("\nTask statuses:")
+print(r["status"].value_counts(dropna=False).to_string())
+
+for col in ["new_rows", "usable_prices"]:
+    if col in r.columns:
+        print(f"\nTotal {col}:", pd.to_numeric(r[col], errors="coerce").sum())
+
+print("\nUnique markets in inventory:", m["id"].nunique())
+print("Unique markets attempted:", r["market_id"].nunique())
+
+print("\n========== NORMALIZED PRICE DATA ==========")
+print("Total saved rows:", len(p))
+p["modal_price"] = pd.to_numeric(p["modal_price"], errors="coerce")
+p["arrival_date"] = pd.to_datetime(p["arrival_date"], errors="coerce")
+p["retrieved_at"] = pd.to_datetime(p["retrieved_at"], errors="coerce", utc=True)
+
+valid = p[p["modal_price"].notna()].copy()
+print("Rows with usable prices:", len(valid))
+print("Unique reporting markets:", valid["market_id"].nunique())
+print("Unique varieties:", valid["variety"].nunique())
+
+print("\nUsable prices by commodity:")
+print(valid.groupby("commodity").agg(
+    rows=("modal_price", "size"),
+    markets=("market_id", "nunique"),
+    varieties=("variety", "nunique"),
+    first_date=("arrival_date", "min"),
+    latest_date=("arrival_date", "max"),
+    mean_price=("modal_price", "mean"),
+    median_price=("modal_price", "median")
+).round(2).to_string())
+
+valid["retrieval_lag_days"] = (
+    valid["retrieved_at"].dt.tz_localize(None).dt.normalize()
+    - valid["arrival_date"].dt.normalize()
+).dt.days
+
+print("\nReporting lag (days):")
+print(valid["retrieval_lag_days"].describe(
+    percentiles=[.25, .50, .75, .90, .95]
+).round(2).to_string())
+
+print("\nLatest retrieval:", p["retrieved_at"].max())
+print("Latest arrival date:", p["arrival_date"].max())
+
+print("\n========== MARKET COVERAGE ==========")
+coverage = valid.groupby(["commodity"])["market_id"].nunique()
+print(coverage.to_string())
+
+print("\nAudit complete.")
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+r = pd.read_csv("logs/live_collection_runs/collection_2026-12-03_detailed.csv")
+p = pd.read_csv("data/intermediate/agmarknet_live/live_variety_prices.csv")
+
+print("\n--- REPORT COLUMNS ---")
+print(r.columns.tolist())
+print("\n--- LAST 20 TASK RECORDS ---")
+print(r.tail(20).to_string(index=False))
+
+print("\n--- REPEATED MARKET-COMMODITY TASKS ---")
+print("Total records:", len(r))
+print("Unique market-commodity pairs:",
+      r[["market_id", "commodity"]].drop_duplicates().shape[0])
+
+print("\n--- PRICE DATE FIELD DIAGNOSTIC ---")
+print("Rows:", len(p))
+print("Arrival dates parsed:",
+      pd.to_datetime(p["arrival_date"], errors="coerce").notna().sum())
+print("Retrieval timestamps parsed:",
+      pd.to_datetime(p["retrieved_at"], errors="coerce", utc=True).notna().sum())
+print("\nRetrieval timestamp examples:")
+print(p["retrieved_at"].dropna().head(5).to_string(index=False))
+print("\nArrival date examples:")
+print(p["arrival_date"].dropna().head(5).to_string(index=False))
+
+print("\n--- PRICE ROWS BY RETRIEVAL DATE ---")
+p["retrieval_day"] = pd.to_datetime(
+    p["retrieved_at"], errors="coerce", utc=True
+).dt.date
+print(p.groupby("retrieval_day").size().tail(15).to_string())
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+
+r = pd.read_csv("logs/live_collection_runs/collection_2026-12-03_detailed.csv")
+p = pd.read_csv("data/intermediate/agmarknet_live/live_variety_prices.csv")
+
+# Latest attempt for each market-commodity pair
+r["started_at"] = pd.to_datetime(r["started_at"], format="mixed", errors="coerce")
+r = r.sort_values("started_at")
+
+latest = r.drop_duplicates(
+    ["market_id", "commodity"], keep="last"
+)
+
+print("\n========== FINAL TASK STATUS ==========")
+print("All attempt records:", len(r))
+print("Unique market-commodity pairs:", len(latest))
+print("\nLatest status per pair:")
+print(latest["status"].value_counts().to_string())
+
+print("\nLatest failed tasks:")
+failed = latest[latest["status"] == "FETCH_FAILED"]
+print(failed[["market_id", "market_name", "commodity", "error"]].to_string(index=False))
+
+print("\n========== TIMESTAMP PARSING ==========")
+p["modal_price"] = pd.to_numeric(p["modal_price"], errors="coerce")
+p["arrival_date"] = pd.to_datetime(p["arrival_date"], errors="coerce")
+p["retrieved_at_parsed"] = pd.to_datetime(
+    p["retrieved_at"], format="mixed", errors="coerce", utc=True
+)
+
+print("Total rows:", len(p))
+print("Parsed retrieval timestamps:", p["retrieved_at_parsed"].notna().sum())
+print("Unparsed timestamps:", p["retrieved_at_parsed"].isna().sum())
+
+valid = p[p["modal_price"].notna()].copy()
+valid["retrieval_lag_days"] = (
+    valid["retrieved_at_parsed"].dt.tz_localize(None).dt.normalize()
+    - valid["arrival_date"].dt.normalize()
+).dt.days
+
+print("\n========== REPORTING LAG ==========")
+print(valid["retrieval_lag_days"].describe(
+    percentiles=[.25, .50, .75, .90, .95]
+).round(2).to_string())
+
+print("\nRows with missing lag:", valid["retrieval_lag_days"].isna().sum())
+
+print("\n========== LATEST DATA ==========")
+print("Latest retrieval:", p["retrieved_at_parsed"].max())
+print("Latest arrival date:", p["arrival_date"].max())
+
+print("\n========== COVERAGE ==========")
+print(valid.groupby("commodity").agg(
+    usable_rows=("modal_price", "count"),
+    markets=("market_id", "nunique"),
+    varieties=("variety", "nunique"),
+    mean_price=("modal_price", "mean"),
+    median_price=("modal_price", "median")
+).round(2).to_string())
+
+print("\nAudit complete.")
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Get-Content .\src\aggregate_live.py
+Get-Content .\data\external\agmarknet_maharashtra_markets.csv -TotalCount 5
+Get-Content .\config\district_map.csv -TotalCount 10
+from pathlib import Path
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVE_DIR = ROOT / "data" / "intermediate" / "agmarknet_live"
+
+SOURCE = LIVE_DIR / "live_variety_prices.csv"
+MARKETS = ROOT / "data" / "external" / "agmarknet_maharashtra_markets.csv"
+
+def main():
+    if not SOURCE.exists():
+        raise FileNotFoundError(SOURCE)
+
+    d = pd.read_csv(SOURCE)
+    required = {
+        "market_id", "market_name", "commodity", "variety",
+        "arrival_date", "modal_price", "retrieved_at"
+    }
+    missing = required - set(d.columns)
+    if missing:
+        raise ValueError(f"Missing source columns: {sorted(missing)}")
+
+    d["market_id"] = pd.to_numeric(
+        d["market_id"], errors="coerce"
+    ).astype("Int64")
+    d["modal_price"] = pd.to_numeric(
+        d["modal_price"], errors="coerce"
+    )
+    d["retrieved_at_parsed"] = pd.to_datetime(
+        d["retrieved_at"], errors="coerce", utc=True
+    )
+
+    # Remove market-name prefix from variety labels where present.
+    d["variety_clean"] = d.apply(
+        lambda r: str(r["variety"])[len(str(r["market_name"])) + 3:]
+        if str(r["variety"]).startswith(str(r["market_name"]) + " - ")
+        else str(r["variety"]),
+        axis=1
+    )
+
+    # Keep the latest retrieval for each market/commodity/variety/date.
+    keys = [
+        "market_id", "commodity", "variety_clean", "arrival_date"
+    ]
+    d = d.sort_values("retrieved_at_parsed")
+    latest = d.drop_duplicates(keys, keep="last").copy()
+
+    latest.to_csv(
+        LIVE_DIR / "live_variety_prices_latest.csv", index=False
+    )
+
+    # Only usable numeric prices enter the aggregates.
+    valid = latest.dropna(subset=["modal_price"]).copy()
+
+    market_daily = valid.groupby(
+        ["market_id", "market_name", "commodity", "arrival_date"],
+        as_index=False
+    ).agg(
+        variety_count=("variety_clean", "nunique"),
+        mandi_mean_price=("modal_price", "mean"),
+        mandi_median_price=("modal_price", "median"),
+        mandi_min_price=("modal_price", "min"),
+        mandi_max_price=("modal_price", "max"),
+    )
+
+    market_daily["variety_spread"] = (
+        market_daily["mandi_max_price"]
+        - market_daily["mandi_min_price"]
+    )
+    market_daily["spread_pct_of_mean"] = (
+        market_daily["variety_spread"]
+        / market_daily["mandi_mean_price"] * 100
+    )
+
+    # Attach district IDs from the official market inventory.
+    inventory = pd.read_csv(MARKETS)
+    inventory = inventory[["id", "district_id"]].copy()
+    inventory["id"] = pd.to_numeric(
+        inventory["id"], errors="coerce"
+    ).astype("Int64")
+
+    market_daily = market_daily.merge(
+        inventory,
+        left_on="market_id",
+        right_on="id",
+        how="left",
+        validate="many_to_one"
+    ).drop(columns=["id"])
+
+    market_daily.to_csv(
+        LIVE_DIR / "live_market_daily.csv", index=False
+    )
+
+    # Each reporting mandi contributes one representative price.
+    district_input = market_daily.dropna(
+        subset=["district_id", "mandi_median_price"]
+    )
+
+    district_daily = district_input.groupby(
+        ["district_id", "commodity", "arrival_date"],
+        as_index=False
+    ).agg(
+        reporting_markets=("market_id", "nunique"),
+        district_mean_price=("mandi_median_price", "mean"),
+        district_median_price=("mandi_median_price", "median"),
+        lowest_mandi_price=("mandi_median_price", "min"),
+        highest_mandi_price=("mandi_median_price", "max"),
+    )
+
+    district_daily.to_csv(
+        LIVE_DIR / "live_district_daily.csv", index=False
+    )
+
+    print("\n========== LIVE AGGREGATION COMPLETE ==========")
+    print("Latest variety rows:", len(latest))
+    print("Usable variety prices:", len(valid))
+    print("Clean variety categories:",
+          valid["variety_clean"].nunique())
+    print("Mandi-day observations:", len(market_daily))
+    print("District-day observations:", len(district_daily))
+
+    print("\nClean variety categories by commodity:")
+    print(
+        valid.groupby("commodity")["variety_clean"]
+        .nunique().to_string()
+    )
+
+    print("\nMandi-level preview:")
+    print(market_daily.head(12).round(2).to_string(index=False))
+
+    print("\nDistrict-level preview:")
+    print(district_daily.head(12).round(2).to_string(index=False))
+
+    print("\nCreated:")
+    print(" - live_variety_prices_latest.csv")
+    print(" - live_market_daily.csv")
+    print(" - live_district_daily.csv")
+
+if __name__ == "__main__":
+    main()
+id,mkt_name,state_id,district_id
+2137, PACHORA(BHADGAON),20.0,353.0
+2162,AGRICALTUR PRODUCE MARKET COMMITEE SUB YARD ANSING,20.0,372.0
+1349,APMC  Chimur,20.0,345.0
+153,APMC  Latur,20.0,355.0
+source_name,canonical_name,status,note
+Amarawati,Amravati,proposed - verify,Spelling variant of Amravati district
+Jalana,Jalna,proposed - verify,Spelling variant of Jalna district
+Vashim,Washim,proposed - verify,Spelling variant of Washim district
+Sholapur,Solapur,proposed - verify,Spelling variant of Solapur district
+Chattrapati Sambhajinagar,Chhatrapati Sambhajinagar,proposed - verify,Spelling only (district formerly Aurangabad)
+Dharashiv (Usmanabad),Dharashiv,proposed - verify,Name variant (district formerly Osmanabad)
+Murum,,REVIEW,Not a Maharashtra district name I know; probably a market/taluka. Check its source rows before mapping
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Copy-Item .\src\aggregate_live.py .\src\aggregate_live_backup.py -Force
+
+@'
+from pathlib import Path
+import re
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVE_DIR = ROOT / "data" / "intermediate" / "agmarknet_live"
+
+SOURCE = LIVE_DIR / "live_variety_prices.csv"
+MARKETS = ROOT / "data" / "external" / "agmarknet_maharashtra_markets.csv"
+
+VARIETY_OUTPUT = LIVE_DIR / "live_variety_prices_latest.csv"
+MARKET_OUTPUT = LIVE_DIR / "live_market_daily.csv"
+DISTRICT_OUTPUT = LIVE_DIR / "live_district_daily.csv"
+
+
+def normalise_name(value):
+    if pd.isna(value):
+        return ""
+    return re.sub(r"\s+", " ", str(value)).strip().casefold()
+
+
+def clean_variety(variety, market_aliases):
+    if pd.isna(variety):
+        return pd.NA
+
+    value = re.sub(r"\s+", " ", str(variety)).strip()
+
+    if " - " in value:
+        prefix, _, suffix = value.partition(" - ")
+        if normalise_name(prefix) in market_aliases and suffix.strip():
+            return suffix.strip()
+
+    return value
+
+
+def load_inventory():
+    inventory = pd.read_csv(MARKETS)
+
+    required = {"id", "mkt_name", "district_id"}
+    missing = required - set(inventory.columns)
+    if missing:
+        raise ValueError(
+            f"Market inventory is missing columns: {sorted(missing)}"
+        )
+
+    inventory = inventory[["id", "mkt_name", "district_id"]].copy()
+    inventory["market_id"] = pd.to_numeric(
+        inventory["id"], errors="coerce"
+    ).astype("Int64")
+
+    inventory["canonical_market_name"] = (
+        inventory["mkt_name"].astype("string").str.strip()
+    )
+    inventory["district_id"] = pd.to_numeric(
+        inventory["district_id"], errors="coerce"
+    ).astype("Int64")
+
+    inventory = inventory.dropna(subset=["market_id"])
+
+    duplicates = inventory[
+        inventory.duplicated("market_id", keep=False)
+    ]
+    if not duplicates.empty:
+        raise ValueError(
+            "Duplicate market IDs in official inventory:\n"
+            + duplicates.to_string(index=False)
+        )
+
+    return inventory[
+        ["market_id", "canonical_market_name", "district_id"]
+    ]
+
+
+def main():
+    if not SOURCE.exists():
+        raise FileNotFoundError(SOURCE)
+    if not MARKETS.exists():
+        raise FileNotFoundError(MARKETS)
+
+    LIVE_DIR.mkdir(parents=True, exist_ok=True)
+
+    d = pd.read_csv(SOURCE)
+
+    required = {
+        "market_id", "market_name", "commodity", "variety",
+        "arrival_date", "modal_price", "retrieved_at"
+    }
+    missing = required - set(d.columns)
+    if missing:
+        raise ValueError(
+            f"Source file is missing columns: {sorted(missing)}"
+        )
+
+    inventory = load_inventory()
+
+    # Standardise identifiers and data types.
+    d["market_id"] = pd.to_numeric(
+        d["market_id"], errors="coerce"
+    ).astype("Int64")
+    d["modal_price"] = pd.to_numeric(
+        d["modal_price"], errors="coerce"
+    )
+    d["arrival_date"] = pd.to_datetime(
+        d["arrival_date"], errors="coerce"
+    ).dt.normalize()
+    d["retrieved_at_parsed"] = pd.to_datetime(
+        d["retrieved_at"], format="mixed",
+        errors="coerce", utc=True
+    )
+    d["commodity"] = d["commodity"].astype("string").str.strip().str.upper()
+    d["market_name_original"] = d["market_name"]
+
+    # Match every observed market to its official inventory record.
+    d = d.merge(
+        inventory,
+        on="market_id",
+        how="left",
+        validate="many_to_one"
+    )
+
+    unmatched = d["canonical_market_name"].isna()
+    unmatched_markets = (
+        d.loc[unmatched, ["market_id", "market_name_original"]]
+        .drop_duplicates()
+    )
+
+    # Use inventory name wherever available; preserve source name otherwise.
+    d["market_name"] = d["canonical_market_name"].fillna(
+        d["market_name_original"].astype("string").str.strip()
+    )
+
+    # Clean variety labels using both source and canonical market names.
+    aliases_by_market = {}
+    for market_id, group in d.groupby("market_id", dropna=False):
+        aliases = set()
+        for col in ["market_name_original", "canonical_market_name"]:
+            aliases.update(
+                normalise_name(x)
+                for x in group[col].dropna().unique()
+                if normalise_name(x)
+            )
+        aliases_by_market[market_id] = aliases
+
+    d["variety_clean"] = [
+        clean_variety(variety, aliases_by_market.get(market_id, set()))
+        for variety, market_id in zip(d["variety"], d["market_id"])
+    ]
+
+    # Keep the newest snapshot for each market/commodity/variety/arrival date.
+    keys = [
+        "market_id", "commodity", "variety_clean", "arrival_date"
+    ]
+
+    d = d.dropna(subset=["market_id", "commodity", "arrival_date"])
+    d = d.sort_values(
+        ["retrieved_at_parsed"],
+        na_position="first"
+    )
+
+    latest = d.drop_duplicates(keys, keep="last").copy()
+
+    # Save the latest variety-level records, including non-numeric/no-report rows.
+    latest.to_csv(VARIETY_OUTPUT, index=False)
+
+    # Only positive numeric prices enter price aggregates.
+    valid = latest[
+        latest["modal_price"].notna()
+        & (latest["modal_price"] > 0)
+    ].copy()
+
+    # One record per mandi, commodity and arrival date.
+    market_daily = valid.groupby(
+        ["market_id", "market_name", "district_id",
+         "commodity", "arrival_date"],
+        as_index=False,
+        dropna=False
+    ).agg(
+        variety_count=("variety_clean", "nunique"),
+        mandi_mean_price=("modal_price", "mean"),
+        mandi_median_price=("modal_price", "median"),
+        mandi_min_price=("modal_price", "min"),
+        mandi_max_price=("modal_price", "max"),
+        latest_retrieval=("retrieved_at_parsed", "max")
+    )
+
+    market_daily["variety_spread"] = (
+        market_daily["mandi_max_price"]
+        - market_daily["mandi_min_price"]
+    )
+
+    market_daily["spread_pct_of_mean"] = (
+        market_daily["variety_spread"]
+        / market_daily["mandi_mean_price"].where(
+            market_daily["mandi_mean_price"] != 0
+        )
+    ) * 100
+
+    market_daily["district_mapping_status"] = (
+        market_daily["district_id"]
+        .notna()
+        .map({True: "MAPPED", False: "UNMAPPED"})
+    )
+
+    market_daily.to_csv(MARKET_OUTPUT, index=False)
+
+    # Equal-weight mandi aggregation:
+    # each mandi contributes exactly one mandi median per day.
+    district_input = market_daily.dropna(
+        subset=["district_id", "mandi_median_price"]
+    ).copy()
+
+    district_daily = district_input.groupby(
+        ["district_id", "commodity", "arrival_date"],
+        as_index=False
+    ).agg(
+        reporting_markets=("market_id", "nunique"),
+        district_mean_price=("mandi_median_price", "mean"),
+        district_median_price=("mandi_median_price", "median"),
+        lowest_mandi_price=("mandi_median_price", "min"),
+        highest_mandi_price=("mandi_median_price", "max"),
+        latest_retrieval=("latest_retrieval", "max")
+    )
+
+    district_daily["inter_mandi_spread"] = (
+        district_daily["highest_mandi_price"]
+        - district_daily["lowest_mandi_price"]
+    )
+
+    district_daily["single_market_district"] = (
+        district_daily["reporting_markets"] == 1
+    )
+
+    district_daily.to_csv(DISTRICT_OUTPUT, index=False)
+
+    # Summary and quality checks.
+    print("\n========== LIVE AGGREGATION COMPLETE ==========")
+    print("Raw normalized rows:", len(pd.read_csv(SOURCE)))
+    print("Latest variety records:", len(latest))
+    print("Usable positive variety prices:", len(valid))
+    print("Unmatched market IDs:", unmatched_markets["market_id"].nunique())
+    print("Mandi-day observations:", len(market_daily))
+    print("District-day observations:", len(district_daily))
+
+    print("\nUsable variety prices by commodity:")
+    print(
+        valid.groupby("commodity").agg(
+            rows=("modal_price", "size"),
+            markets=("market_id", "nunique"),
+            varieties=("variety_clean", "nunique")
+        ).to_string()
+    )
+
+    print("\nMandi-day observations by commodity:")
+    print(
+        market_daily.groupby("commodity").agg(
+            mandi_days=("market_id", "size"),
+            markets=("market_id", "nunique"),
+            districts=("district_id", "nunique")
+        ).to_string()
+    )
+
+    print("\nDistrict-day coverage by number of reporting mandis:")
+    print(
+        district_daily.groupby(
+            ["commodity", "reporting_markets"]
+        ).size().to_string()
+    )
+
+    print("\nDistrict observations supported by multiple mandis:")
+    print(
+        district_daily.groupby("commodity").agg(
+            district_days=("district_id", "size"),
+            multi_mandi_days=(
+                "single_market_district",
+                lambda x: (~x).sum()
+            )
+        ).to_string()
+    )
+
+    if not unmatched_markets.empty:
+        print("\nWARNING: Markets not matched to inventory:")
+        print(unmatched_markets.to_string(index=False))
+
+    print("\nCreated:")
+    print(" -", VARIETY_OUTPUT)
+    print(" -", MARKET_OUTPUT)
+    print(" -", DISTRICT_OUTPUT)
+
+
+if __name__ == "__main__":
+    main()
+'@ | Set-Content .\src\aggregate_live.py -Encoding utf8
+
+python -m compileall -q .\src\aggregate_live.py
+python -m src.aggregate_live
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+base = Path("data/intermediate/agmarknet_live")
+
+files = {
+    "Variety": "live_variety_prices_latest.csv",
+    "Mandi": "live_market_daily.csv",
+    "District": "live_district_daily.csv"
+}
+
+for label, filename in files.items():
+    df = pd.read_csv(base / filename)
+    print(f"\n--- {label.upper()} ---")
+    print("Rows:", len(df))
+    print("Columns:", df.columns.tolist())
+
+    if label == "Mandi":
+        print("Duplicate mandi-day keys:",
+              df.duplicated(
+                  ["market_id", "commodity", "arrival_date"]
+              ).sum())
+        print("Unmapped district rows:",
+              df["district_id"].isna().sum())
+
+    if label == "District":
+        print("Single-mandi district-days:",
+              df["single_market_district"].astype(str).str.lower().eq("true").sum())
+        print("Multi-mandi district-days:",
+              df["single_market_district"].astype(str).str.lower().eq("false").sum())
+        print("\nDistrict coverage by commodity:")
+        print(df.groupby("commodity").agg(
+            district_days=("district_id", "size"),
+            average_reporting_markets=("reporting_markets", "mean"),
+            maximum_reporting_markets=("reporting_markets", "max")
+        ).round(2).to_string())
+
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Get-ChildItem .\src -File |
+    Sort-Object Name |
+    Select-Object Name, Length |
+    Format-Table -AutoSize
+
+Name                     Length
+----                     ------
+__init__.py                   0
+aggregate.py               8476
+aggregate_live.py          9020
+aggregate_live_backup.py   4496
+build_market_panel.py     13672
+clean.py                   8901
+config.py                  4328
+extract.py                 6357
+extract_live.py           10403
+extract_live_backup.py     9179
+model.ipynb                   0
+model_baseline.py         19498
+model_market_baseline.py  14588
+model_market_emerging.py   8489
+read_data.py               7134
+report.py                  2879
+run_live_collection.py     8192
+run_pipeline.py            2547
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) $files = @(
+    "src\config.py",
+    "src\build_market_panel.py",
+    "src\model_baseline.py",
+    "src\model_market_baseline.py",
+    "src\model_market_emerging.py"
+)
+
+foreach ($file in $files) {
+    Write-Output "`n`n========== $file =========="
+    Get-Content $file
+}
+
+
+========== src\config.py ==========
+
+"""
+Central configuration for Maharashtra Daily Crop Price Forecasting.
+
+Edit project settings here rather than hardcoding them in individual modules.
+"""
+
+from pathlib import Path
+
+# ============================================================
+# 1. PROJECT DIRECTORIES
+# ============================================================
+
+ROOT = Path(__file__).resolve().parent.parent
+
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+INTERIM_DIR = DATA_DIR / "intermediate"
+PROC_DIR = DATA_DIR / "processed"
+EXTERNAL_DIR = DATA_DIR / "external"
+
+REPORT_DIR = ROOT / "reports" / "data_quality"
+LOG_DIR = ROOT / "logs"
+OUTPUT_DIR = ROOT / "output"
+
+DISTRICT_MAP = ROOT / "config" / "district_map.csv"
+
+# Future operational outputs
+FORECAST_DIR = OUTPUT_DIR / "forecasts"
+METRICS_DIR = OUTPUT_DIR / "metrics"
+PLOT_DIR = OUTPUT_DIR / "plots"
+
+# ============================================================
+# 2. DATA SOURCE
+# ============================================================
+
+DATA_SOURCE = "AGMARKNET"
+DATA_SOURCE_TYPE = "THIRD_PARTY_HISTORICAL_COPY"
+
+HF_REPO_ID = (
+    "DHIVAKARNAIDUSUNKARI/"
+    "mandi-india-daily-prices-2001-2026"
+)
+
+# ============================================================
+# 3. PROJECT SCOPE
+# ============================================================
+
+STATE = "MAHARASHTRA"
+
+COMMODITIES = ("WHEAT", "MAIZE")
+
+START_DATE = "2015-01-01"
+
+# Upper date filter only; actual coverage depends on
+# the latest observation available in the source.
+END_DATE = "2026-12-31"
+
+# ============================================================
+# 4. FORECAST CONFIGURATION
+# ============================================================
+
+# Provisional one-day forecast horizon.
+FORECAST_HORIZON_DAYS = 1
+
+# To be confirmed with the company:
+# CALENDAR_DAY or NEXT_OBSERVED_MARKET_DAY
+FORECAST_HORIZON_TYPE = "TO_BE_CONFIRMED"
+
+PRICE_UNIT = "INR_PER_QUINTAL"
+
+# Existing target column retained for compatibility.
+TARGET_COLUMN = "district_modal_price"
+
+# Current aggregation definition:
+# Mean of reporting mandi-day prices within a district-day.
+TARGET_PRICE_DEFINITION = "MEAN_OF_REPORTING_MANDI_PRICES"
+
+# Source-level price used to construct the current target.
+SOURCE_PRICE_FIELD = "modal_price"
+
+# ============================================================
+# 5. DATA FILES
+# ============================================================
+
+RAW_FILTERED = INTERIM_DIR / "maha_wheat_maize_raw.parquet"
+
+CLEAN_FILE = INTERIM_DIR / "prices_clean.parquet"
+
+MARKET_DAILY = PROC_DIR / "market_daily.csv"
+
+DISTRICT_DAILY = PROC_DIR / "district_daily.csv"
+
+DISTRICT_PANEL = PROC_DIR / "district_panel.csv"
+
+# Future forecast output
+FORECAST_FILE = FORECAST_DIR / "daily_price_forecasts.csv"
+
+# ============================================================
+# 6. DATA QUALITY SETTINGS
+# ============================================================
+
+# Outlier thresholds relative to rolling median.
+OUTLIER_LOW = 0.4
+OUTLIER_HIGH = 2.5
+
+OUTLIER_WINDOW_DAYS = 31
+
+# Preserve the current outlier method until clean.py
+# is reviewed and its look-ahead implications are addressed.
+OUTLIER_METHOD = "CENTERED_ROLLING_MEDIAN"
+
+# Minimum observed days required for a district-commodity
+# series to enter the modelling panel.
+MIN_OBS_DAYS = 365
+
+# Maximum acceptable age of the latest observation
+# before a stale-data warning is raised.
+STALE_WARNING_DAYS = 7
+
+# ============================================================
+# 7. MODEL EVALUATION SETTINGS
+# ============================================================
+
+TEST_SIZE = 0.20
+
+RANDOM_STATE = 42
+
+# Minimum historical observations for model training.
+MIN_TRAIN_OBS = 365
+
+# Future rolling-origin validation configuration.
+VALIDATION_METHOD = "EXPANDING_WINDOW"
+
+# ============================================================
+# 8. LOGGING SETTINGS
+# ============================================================
+
+LOG_LEVEL = "INFO"
+
+LOG_FILE = LOG_DIR / "price_forecasting.log"
+
+# ============================================================
+# 9. CREATE REQUIRED DIRECTORIES
+# ============================================================
+
+for directory in [
+    RAW_DIR,
+    INTERIM_DIR,
+    PROC_DIR,
+    EXTERNAL_DIR,
+    REPORT_DIR,
+    LOG_DIR,
+    OUTPUT_DIR,
+    FORECAST_DIR,
+    METRICS_DIR,
+    PLOT_DIR,
+]:
+    directory.mkdir(parents=True, exist_ok=True)
+
+
+========== src\build_market_panel.py ==========
+
+"""Build a complete daily panel for every mandi-commodity series.
+
+Input:
+    data/processed/market_daily.csv
+
+Outputs:
+    data/processed/market_panel.parquet
+    reports/data_quality/market_series_coverage.csv
+    reports/data_quality/market_series_not_yet_eligible.csv
+    reports/data_quality/market_series_status_summary.csv
+
+Missing reporting days remain NaN. No forward filling or zero filling.
+
+History and reporting freshness are classified separately.
+Freshness is measured against the latest date in the source dataset.
+"""
+
+import argparse
+import logging
+
+import numpy as np
+import pandas as pd
+
+from . import config
+
+log = logging.getLogger(__name__)
+
+KEYS = ["district", "market", "commodity"]
+DATE_COL = "arrival_date"
+PRICE_COL = "mandi_modal_price"
+
+REQUIRED_COLUMNS = [
+    DATE_COL,
+    *KEYS,
+    PRICE_COL,
+    "mandi_modal_price_median",
+    "mandi_min_price",
+    "mandi_max_price",
+    "n_rows",
+    "n_varieties",
+    "n_grades",
+]
+
+
+def load_market_daily(path=config.MARKET_DAILY):
+    """Load and validate the existing mandi-day table."""
+
+    df = pd.read_csv(path)
+
+    missing = sorted(set(REQUIRED_COLUMNS) - set(df.columns))
+    if missing:
+        raise ValueError(f"Missing required columns: {missing}")
+
+    df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors="coerce")
+
+    if df[DATE_COL].isna().any():
+        raise ValueError("Invalid or missing arrival_date values found.")
+
+    for col in KEYS:
+        df[col] = df[col].astype("string").str.strip()
+
+        if df[col].isna().any() or df[col].eq("").any():
+            raise ValueError(f"Missing or blank values found in {col}.")
+
+    df[PRICE_COL] = pd.to_numeric(df[PRICE_COL], errors="coerce")
+
+    invalid_prices = (
+        df[PRICE_COL].isna()
+        | ~np.isfinite(df[PRICE_COL])
+        | (df[PRICE_COL] <= 0)
+    )
+
+    if invalid_prices.any():
+        raise ValueError(
+            f"{int(invalid_prices.sum())} invalid mandi prices found. "
+            "Inspect market_daily.csv before building the panel."
+        )
+
+    duplicate_count = df.duplicated([DATE_COL, *KEYS]).sum()
+
+    if duplicate_count:
+        raise ValueError(
+            f"Found {duplicate_count} duplicate mandi-day keys."
+        )
+
+    return df.sort_values([*KEYS, DATE_COL]).reset_index(drop=True)
+
+
+def classify_series(
+    observations,
+    days_since_last_observation,
+    min_observations=365,
+    emerging_min_observations=30,
+    freshness_days=7,
+):
+    """Classify history sufficiency and reporting freshness separately."""
+
+    if observations >= min_observations:
+        history_status = "ESTABLISHED"
+    elif observations >= emerging_min_observations:
+        history_status = "EMERGING"
+    else:
+        history_status = "INSUFFICIENT_HISTORY"
+
+    reporting_status = (
+        "RECENT"
+        if days_since_last_observation <= freshness_days
+        else "STALE"
+    )
+
+    if reporting_status == "STALE":
+        series_status = "STALE"
+    elif history_status == "INSUFFICIENT_HISTORY":
+        series_status = "INSUFFICIENT_HISTORY"
+    elif history_status == "ESTABLISHED":
+        series_status = "ESTABLISHED_CANDIDATE"
+    else:
+        series_status = "EMERGING_CANDIDATE"
+
+    return history_status, reporting_status, series_status
+
+
+def build_market_panel(
+    df,
+    min_observations=365,
+    emerging_min_observations=30,
+    freshness_days=7,
+):
+    """
+    Build a daily calendar for every district-market-commodity series.
+
+    All series are retained. History sufficiency and reporting freshness
+    are recorded independently.
+
+    eligible_for_forecasting is retained for backward compatibility.
+    It represents the historical observation-count threshold only.
+    It does NOT mean the series is currently fresh or production-ready.
+    """
+
+    if min_observations < 1:
+        raise ValueError("min_observations must be at least 1.")
+
+    if emerging_min_observations < 1:
+        raise ValueError(
+            "emerging_min_observations must be at least 1."
+        )
+
+    if emerging_min_observations >= min_observations:
+        raise ValueError(
+            "Emerging minimum must be lower than established minimum."
+        )
+
+    if freshness_days < 0:
+        raise ValueError("freshness_days cannot be negative.")
+
+    if df.empty:
+        raise ValueError("Input mandi-day data is empty.")
+
+    source_cutoff = df[DATE_COL].max()
+
+    panel_parts = []
+    coverage_rows = []
+
+    grouped = df.groupby(KEYS, sort=True, observed=True)
+
+    for (district, market, commodity), group in grouped:
+
+        group = group.set_index(DATE_COL).sort_index()
+
+        first_date = group.index.min()
+        last_date = group.index.max()
+
+        full_dates = pd.date_range(
+            start=first_date,
+            end=last_date,
+            freq="D",
+            name=DATE_COL,
+        )
+
+        expanded = group.reindex(full_dates)
+
+        # n_rows identifies an actual reporting record.
+        observed = expanded["n_rows"].notna()
+
+        observed_days = int(observed.sum())
+        calendar_days = len(full_dates)
+
+        days_since_last = int(
+            (source_cutoff - last_date).days
+        )
+
+        history_status, reporting_status, series_status = (
+            classify_series(
+                observations=observed_days,
+                days_since_last_observation=days_since_last,
+                min_observations=min_observations,
+                emerging_min_observations=emerging_min_observations,
+                freshness_days=freshness_days,
+            )
+        )
+
+        # Retain the original flag for compatibility with existing code.
+        # This flag measures history only, not freshness.
+        eligible = observed_days >= min_observations
+
+        expanded["district"] = district
+        expanded["market"] = market
+        expanded["commodity"] = commodity
+
+        expanded["observed"] = observed.astype("int8")
+        expanded["eligible_for_forecasting"] = int(eligible)
+
+        expanded["last_observed_date"] = last_date
+        expanded["days_since_last_observation"] = days_since_last
+        expanded["fresh_at_source_cutoff"] = int(
+            reporting_status == "RECENT"
+        )
+
+        expanded["history_status"] = history_status
+        expanded["reporting_status"] = reporting_status
+        expanded["series_status"] = series_status
+
+        expanded = expanded.reset_index()
+        panel_parts.append(expanded)
+
+        coverage_rows.append({
+            "district": district,
+            "market": market,
+            "commodity": commodity,
+            "first_observed_date": first_date,
+            "last_observed_date": last_date,
+            "source_cutoff_date": source_cutoff,
+            "observed_days": observed_days,
+            "calendar_days": calendar_days,
+            "missing_days": calendar_days - observed_days,
+            "coverage_pct": round(
+                100 * observed_days / calendar_days, 2
+            ),
+            "days_since_last_observation": days_since_last,
+            "fresh_at_source_cutoff": int(
+                reporting_status == "RECENT"
+            ),
+            "history_status": history_status,
+            "reporting_status": reporting_status,
+            "series_status": series_status,
+            "eligible_for_forecasting": int(eligible),
+        })
+
+    if not panel_parts:
+        raise ValueError("No mandi series were available to build.")
+
+    panel = pd.concat(panel_parts, ignore_index=True)
+    coverage = pd.DataFrame(coverage_rows)
+
+    panel = panel.sort_values(
+        [*KEYS, DATE_COL]
+    ).reset_index(drop=True)
+
+    return panel, coverage
+
+
+def validate_market_panel(panel, coverage):
+    """Run structural and classification checks before saving."""
+
+    if panel.duplicated([DATE_COL, *KEYS]).any():
+        raise AssertionError("Duplicate keys found in market panel.")
+
+    for column in [
+        "observed",
+        "eligible_for_forecasting",
+        "fresh_at_source_cutoff",
+    ]:
+        if not panel[column].isin([0, 1]).all():
+            raise AssertionError(f"Invalid values in {column}.")
+
+    missing_days = panel["observed"] == 0
+
+    if panel.loc[missing_days, PRICE_COL].notna().any():
+        raise AssertionError(
+            "Some unobserved dates contain a mandi price."
+        )
+
+    observed_days = panel["observed"] == 1
+
+    if (
+        panel.loc[observed_days, PRICE_COL].isna().any()
+        or (panel.loc[observed_days, PRICE_COL] <= 0).any()
+    ):
+        raise AssertionError(
+            "Observed dates contain missing or non-positive prices."
+        )
+
+    if panel["history_status"].isna().any():
+        raise AssertionError("Missing history_status values.")
+
+    if panel["reporting_status"].isna().any():
+        raise AssertionError("Missing reporting_status values.")
+
+    if panel["series_status"].isna().any():
+        raise AssertionError("Missing series_status values.")
+
+    for column in [
+        "eligible_for_forecasting",
+        "history_status",
+        "reporting_status",
+        "series_status",
+        "last_observed_date",
+        "days_since_last_observation",
+    ]:
+        counts = panel.groupby(KEYS)[column].nunique(dropna=False)
+
+        if (counts != 1).any():
+            raise AssertionError(
+                f"Inconsistent {column} within a series."
+            )
+
+    if coverage.duplicated(KEYS).any():
+        raise AssertionError("Duplicate series in coverage report.")
+
+    if len(coverage) != panel.groupby(KEYS).ngroups:
+        raise AssertionError("Coverage report series count mismatch.")
+
+    if coverage["series_status"].isna().any():
+        raise AssertionError("Missing series status in coverage report.")
+
+    return True
+
+
+def main(argv=None):
+
+    parser = argparse.ArgumentParser(description=__doc__)
+
+    parser.add_argument(
+        "--min-obs",
+        type=int,
+        default=config.MIN_OBS_DAYS,
+        help="Minimum observations for established history.",
+    )
+
+    parser.add_argument(
+        "--emerging-min-obs",
+        type=int,
+        default=30,
+        help="Minimum observations for emerging history.",
+    )
+
+    parser.add_argument(
+        "--freshness-days",
+        type=int,
+        default=7,
+        help="Maximum days since last report, relative to source cutoff.",
+    )
+
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s: %(message)s",
+    )
+
+    config.PROC_DIR.mkdir(parents=True, exist_ok=True)
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+
+    log.info("Loading mandi-day data: %s", config.MARKET_DAILY)
+
+    market_daily = load_market_daily()
+
+    log.info(
+        "Loaded %s mandi-day records across %s series.",
+        f"{len(market_daily):,}",
+        market_daily.groupby(KEYS).ngroups,
+    )
+
+    log.info(
+        "Source cutoff date: %s",
+        market_daily[DATE_COL].max().date(),
+    )
+
+    panel, coverage = build_market_panel(
+        market_daily,
+        min_observations=args.min_obs,
+        emerging_min_observations=args.emerging_min_obs,
+        freshness_days=args.freshness_days,
+    )
+
+    validate_market_panel(panel, coverage)
+
+    panel_path = config.PROC_DIR / "market_panel.parquet"
+
+    coverage_path = (
+        config.REPORT_DIR / "market_series_coverage.csv"
+    )
+
+    thin_path = (
+        config.REPORT_DIR / "market_series_not_yet_eligible.csv"
+    )
+
+    summary_path = (
+        config.REPORT_DIR / "market_series_status_summary.csv"
+    )
+
+    panel.to_parquet(panel_path, index=False)
+    coverage.to_csv(coverage_path, index=False)
+
+    not_eligible = coverage[
+        coverage["eligible_for_forecasting"] == 0
+    ].copy()
+
+    not_eligible.to_csv(thin_path, index=False)
+
+    status_summary = (
+        coverage.groupby(
+            ["history_status", "reporting_status", "series_status"],
+            dropna=False,
+        )
+        .size()
+        .reset_index(name="series_count")
+        .sort_values(
+            ["history_status", "reporting_status", "series_status"]
+        )
+    )
+
+    status_summary.to_csv(summary_path, index=False)
+
+    total_series = len(coverage)
+
+    log.info("MARKET PANEL BUILD SUCCESSFUL")
+    log.info("Panel rows: %s", f"{len(panel):,}")
+    log.info("Total mandi-commodity series: %s", total_series)
+
+    log.info(
+        "History status:\n%s",
+        coverage["history_status"].value_counts().to_string(),
+    )
+
+    log.info(
+        "Reporting status:\n%s",
+        coverage["reporting_status"].value_counts().to_string(),
+    )
+
+    log.info(
+        "Combined series status:\n%s",
+        coverage["series_status"].value_counts().to_string(),
+    )
+
+    log.info(
+        "Legacy history-only eligible series: %s",
+        int(coverage["eligible_for_forecasting"].sum()),
+    )
+
+    log.info(
+        "Observed panel rows: %s",
+        f"{int(panel['observed'].sum()):,}",
+    )
+
+    log.info(
+        "Missing calendar rows: %s",
+        f"{int((panel['observed'] == 0).sum()):,}",
+    )
+
+    log.info("Saved panel: %s", panel_path)
+    log.info("Saved coverage: %s", coverage_path)
+    log.info("Saved ineligible series: %s", thin_path)
+    log.info("Saved status summary: %s", summary_path)
+
+
+if __name__ == "__main__":
+    main()
+
+
+========== src\model_baseline.py ==========
+"""
+Multi-step district-level mandi price forecasting.
+
+Forecast horizon:
+    5 upcoming reporting observations.
+
+Forecasts:
+    1. Naive: repeats the latest reported price.
+    2. Lag-7 benchmark: uses the price from 7 reporting observations earlier.
+    3. Linear Regression: recursively predicts all 5 future observations.
+
+Evaluation:
+    Rolling-origin backtesting. At each origin, only prices available
+    up to that origin are used to generate the next 5 predictions.
+
+Run from the project root:
+    python -m src.model_baseline
+"""
+
+from pathlib import Path
+import logging
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.linear_model import LinearRegression
+
+from src import config
+
+
+# ---------------------------------------------------------
+# 1. SETTINGS
+# ---------------------------------------------------------
+
+FORECAST_HORIZON = 5
+MAX_LAG = 30
+LAG_7 = 7
+
+TEST_SIZE = float(getattr(config, "TEST_SIZE", 0.20))
+MIN_OBSERVATIONS = int(getattr(config, "MIN_OBS_DAYS", 365))
+
+# Minimum history required before fitting the model.
+# This is separate from MIN_OBSERVATIONS, which determines
+# whether a district-commodity series is eligible.
+MIN_MODEL_TRAIN_OBS = max(120, MAX_LAG + 1)
+
+TARGET_COLUMN = getattr(
+    config,
+    "TARGET_COLUMN",
+    "district_modal_price"
+)
+
+PANEL_PATH = Path(config.DISTRICT_PANEL)
+
+OUTPUT_DIR = Path(getattr(config, "OUTPUT_DIR", "output"))
+
+FORECAST_DIR = Path(
+    getattr(config, "FORECAST_DIR", OUTPUT_DIR / "forecasts")
+)
+
+METRICS_DIR = Path(
+    getattr(config, "METRICS_DIR", OUTPUT_DIR / "metrics")
+)
+
+PLOT_DIR = Path(
+    getattr(config, "PLOT_DIR", OUTPUT_DIR / "plots")
+)
+
+FORECAST_DIR.mkdir(parents=True, exist_ok=True)
+METRICS_DIR.mkdir(parents=True, exist_ok=True)
+PLOT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ---------------------------------------------------------
+# 2. LOGGING
+# ---------------------------------------------------------
+
+logging.basicConfig(
+    level=getattr(logging, getattr(config, "LOG_LEVEL", "INFO")),
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------
+# 3. LOAD AND VALIDATE DATA
+# ---------------------------------------------------------
+
+def load_data():
+    """Load the district-level daily panel and retain reported prices."""
+
+    if not PANEL_PATH.exists():
+        raise FileNotFoundError(
+            f"District panel not found: {PANEL_PATH}\n"
+            "Run the data pipeline first:\n"
+            "python -m src.run_pipeline"
+        )
+
+    df = pd.read_csv(PANEL_PATH)
+
+    required_columns = {
+        "arrival_date",
+        "district",
+        "commodity",
+        "observed",
+        TARGET_COLUMN
+    }
+
+    missing = required_columns - set(df.columns)
+
+    if missing:
+        raise ValueError(
+            f"Missing required columns in district panel: {sorted(missing)}"
+        )
+
+    df["arrival_date"] = pd.to_datetime(
+        df["arrival_date"],
+        errors="coerce"
+    )
+
+    df["district"] = (
+        df["district"].astype("string").str.strip()
+    )
+
+    df["commodity"] = (
+        df["commodity"].astype("string").str.strip().str.upper()
+    )
+
+    df["observed"] = pd.to_numeric(
+        df["observed"],
+        errors="coerce"
+    ).fillna(0).astype(int)
+
+    df[TARGET_COLUMN] = pd.to_numeric(
+        df[TARGET_COLUMN],
+        errors="coerce"
+    )
+
+    df = df.dropna(
+        subset=["arrival_date", "district", "commodity"]
+    )
+
+    # Only actual reporting observations are used.
+    df = df[
+        (df["observed"] == 1)
+        & (df[TARGET_COLUMN].notna())
+        & (df[TARGET_COLUMN] > 0)
+    ].copy()
+
+    if df.empty:
+        raise ValueError("No valid observed price records found.")
+
+    duplicate_mask = df.duplicated(
+        ["district", "commodity", "arrival_date"],
+        keep=False
+    )
+
+    if duplicate_mask.any():
+        raise ValueError(
+            "Duplicate district-commodity-date records found. "
+            "Check the district panel before modelling."
+        )
+
+    df = df.sort_values(
+        ["commodity", "district", "arrival_date"]
+    ).reset_index(drop=True)
+
+    logger.info("Loaded %s observed district-day records.", len(df))
+
+    return df
+
+
+# ---------------------------------------------------------
+# 4. FEATURE ENGINEERING
+# ---------------------------------------------------------
+
+FEATURE_NAMES = [
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_30"
+]
+
+
+def create_feature_vector(history):
+    """
+    Create features from previously reported prices only.
+
+    history is an ordered list of observed prices and, during
+    recursive forecasting, previously predicted prices.
+    """
+
+    if len(history) < MAX_LAG:
+        raise ValueError(
+            f"At least {MAX_LAG} previous observations are required."
+        )
+
+    values = np.asarray(history, dtype=float)
+
+    features = [
+        values[-1],
+        values[-7],
+        values[-14],
+        values[-30],
+        np.mean(values[-7:]),
+        np.mean(values[-30:])
+    ]
+
+    return np.asarray(features, dtype=float)
+
+
+def create_training_data(prices):
+    """
+    Convert a historical price series into supervised learning data.
+
+    Each target price is predicted using only prices reported before it.
+    """
+
+    values = np.asarray(prices, dtype=float)
+
+    X = []
+    y = []
+
+    for i in range(MAX_LAG, len(values)):
+        history = values[:i]
+
+        X.append(create_feature_vector(history))
+        y.append(values[i])
+
+    if not X:
+        return np.empty((0, len(FEATURE_NAMES))), np.array([])
+
+    return np.asarray(X), np.asarray(y)
+
+
+# ---------------------------------------------------------
+# 5. MODEL TRAINING
+# ---------------------------------------------------------
+
+def train_linear_model(prices):
+    """Train Linear Regression using only the supplied history."""
+
+    if len(prices) < MIN_MODEL_TRAIN_OBS:
+        return None
+
+    X, y = create_training_data(prices)
+
+    if len(y) < 50:
+        return None
+
+    model = LinearRegression()
+    model.fit(X, y)
+
+    return model
+
+
+# ---------------------------------------------------------
+# 6. RECURSIVE FORECASTING
+# ---------------------------------------------------------
+
+def forecast_naive(history, horizon=FORECAST_HORIZON):
+    """Repeat the latest known price for every future observation."""
+
+    last_price = float(history[-1])
+
+    return [last_price] * horizon
+
+
+def forecast_lag7(history, horizon=FORECAST_HORIZON):
+    """
+    Lag-7 reporting-observation benchmark.
+
+    This is NOT necessarily a weekly seasonal forecast.
+    It refers to the seventh previous reporting observation.
+    """
+
+    future_history = list(history)
+    predictions = []
+
+    for _ in range(horizon):
+
+        prediction = float(future_history[-LAG_7])
+
+        prediction = max(0.0, prediction)
+
+        predictions.append(prediction)
+        future_history.append(prediction)
+
+    return predictions
+
+
+def forecast_linear(model, history, horizon=FORECAST_HORIZON):
+    """
+    Generate recursive multi-step Linear Regression forecasts.
+
+    After predicting the first future observation, that prediction
+    is added to history and used to predict the next observation.
+    """
+
+    future_history = list(history)
+    predictions = []
+
+    for _ in range(horizon):
+
+        X_future = create_feature_vector(
+            future_history
+        ).reshape(1, -1)
+
+        prediction = float(model.predict(X_future)[0])
+
+        # Prices cannot be negative.
+        prediction = max(0.0, prediction)
+
+        predictions.append(prediction)
+
+        # Use the prediction, not an unknown future actual price.
+        future_history.append(prediction)
+
+    return predictions
+
+
+# ---------------------------------------------------------
+# 7. BACKTESTING
+# ---------------------------------------------------------
+
+def evaluate_series(district, commodity, dates, prices):
+    """
+    Rolling-origin evaluation for one district-commodity series.
+
+    At each origin:
+        - Train using observations available up to the origin.
+        - Predict the next 5 reporting observations.
+        - Compare predictions with the actual next 5 observations.
+
+    Origins are spaced 5 observations apart, avoiding overlapping
+    evaluation windows.
+    """
+
+    n = len(prices)
+
+    if n < MIN_OBSERVATIONS:
+        return []
+
+    split_index = max(
+        int(n * (1 - TEST_SIZE)),
+        MIN_MODEL_TRAIN_OBS
+    )
+
+    if split_index + FORECAST_HORIZON > n:
+        logger.warning(
+            "Insufficient test observations for %s - %s.",
+            district,
+            commodity
+        )
+        return []
+
+    origins = range(
+        split_index,
+        n - FORECAST_HORIZON + 1,
+        FORECAST_HORIZON
+    )
+
+    results = []
+
+    for origin in origins:
+
+        history = list(prices[:origin + 1])
+
+        actual_values = prices[
+            origin + 1: origin + FORECAST_HORIZON + 1
+        ]
+
+        actual_dates = dates.iloc[
+            origin + 1: origin + FORECAST_HORIZON + 1
+        ]
+
+        if len(actual_values) != FORECAST_HORIZON:
+            continue
+
+        # Train only on information available at this origin.
+        model = train_linear_model(history)
+
+        predictions_by_model = {
+            "Naive": forecast_naive(history),
+            "Lag-7 Reporting Benchmark": forecast_lag7(history)
+        }
+
+        if model is not None:
+            predictions_by_model["Linear Regression"] = (
+                forecast_linear(model, history)
+            )
+
+        origin_date = dates.iloc[origin]
+
+        for model_name, predictions in predictions_by_model.items():
+
+            for step in range(FORECAST_HORIZON):
+
+                results.append({
+                    "district": district,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "forecast_origin_date": origin_date,
+                    "actual_arrival_date": actual_dates.iloc[step],
+                    "forecast_step": step + 1,
+                    "actual_price": float(actual_values[step]),
+                    "predicted_price": float(predictions[step])
+                })
+
+    return results
+
+
+# ---------------------------------------------------------
+# 8. METRICS
+# ---------------------------------------------------------
+
+def calculate_metrics(actual, predicted):
+    """Calculate MAE, RMSE and MAPE."""
+
+    actual = np.asarray(actual, dtype=float)
+    predicted = np.asarray(predicted, dtype=float)
+
+    errors = actual - predicted
+
+    mae = np.mean(np.abs(errors))
+    rmse = np.sqrt(np.mean(errors ** 2))
+
+    nonzero_mask = actual != 0
+
+    if nonzero_mask.any():
+        mape = np.mean(
+            np.abs(
+                errors[nonzero_mask] / actual[nonzero_mask]
+            )
+        ) * 100
+    else:
+        mape = np.nan
+
+    return {
+        "MAE": mae,
+        "RMSE": rmse,
+        "MAPE": mape,
+        "n_predictions": len(actual)
+    }
+
+
+def build_metrics(backtest_df):
+    """Calculate metrics separately for every forecast step."""
+
+    if backtest_df.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    metric_rows = []
+
+    group_columns = [
+        "district",
+        "commodity",
+        "model",
+        "forecast_step"
+    ]
+
+    for keys, group in backtest_df.groupby(group_columns):
+
+        district, commodity, model_name, step = keys
+
+        metrics = calculate_metrics(
+            group["actual_price"],
+            group["predicted_price"]
+        )
+
+        metric_rows.append({
+            "district": district,
+            "commodity": commodity,
+            "model": model_name,
+            "forecast_step": step,
+            **metrics
+        })
+
+    district_metrics = pd.DataFrame(metric_rows)
+
+    # Pooled metrics across all districts for each commodity,
+    # model and forecast step.
+    summary_rows = []
+
+    for keys, group in backtest_df.groupby(
+        ["commodity", "model", "forecast_step"]
+    ):
+
+        commodity, model_name, step = keys
+
+        metrics = calculate_metrics(
+            group["actual_price"],
+            group["predicted_price"]
+        )
+
+        summary_rows.append({
+            "commodity": commodity,
+            "model": model_name,
+            "forecast_step": step,
+            "n_districts": group["district"].nunique(),
+            "n_origins": group[
+                "forecast_origin_date"
+            ].nunique(),
+            **metrics
+        })
+
+    summary_metrics = pd.DataFrame(summary_rows)
+
+    return district_metrics, summary_metrics
+
+
+# ---------------------------------------------------------
+# 9. FINAL FORECASTS
+# ---------------------------------------------------------
+
+def generate_final_forecasts(df):
+    """
+    Fit each eligible district-commodity series on all available
+    observations and forecast its next five reporting observations.
+    """
+
+    forecast_rows = []
+
+    for (district, commodity), group in df.groupby(
+        ["district", "commodity"]
+    ):
+
+        group = group.sort_values("arrival_date")
+
+        dates = group["arrival_date"].reset_index(drop=True)
+        prices = group[TARGET_COLUMN].to_numpy(dtype=float)
+
+        if len(prices) < MIN_OBSERVATIONS:
+            continue
+
+        if len(prices) < MIN_MODEL_TRAIN_OBS:
+            continue
+
+        model = train_linear_model(prices)
+
+        if model is None:
+            continue
+
+        origin_date = dates.iloc[-1]
+
+        forecasts = {
+            "Naive": forecast_naive(prices),
+            "Lag-7 Reporting Benchmark": forecast_lag7(prices),
+            "Linear Regression": forecast_linear(model, prices)
+        }
+
+        for model_name, predictions in forecasts.items():
+
+            for step, prediction in enumerate(predictions, start=1):
+
+                forecast_rows.append({
+                    "district": district,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "forecast_origin_date": origin_date,
+                    "forecast_step": step,
+                    "forecast_description": (
+                        f"Next reporting observation {step}"
+                    ),
+                    "predicted_price": prediction,
+                    "price_unit": getattr(
+                        config,
+                        "PRICE_UNIT",
+                        "INR_PER_QUINTAL"
+                    )
+                })
+
+    return pd.DataFrame(forecast_rows)
+
+
+# ---------------------------------------------------------
+# 10. PLOT
+# ---------------------------------------------------------
+
+def create_evaluation_plot(summary_metrics):
+    """Plot pooled MAE by model and forecast step."""
+
+    if summary_metrics.empty:
+        logger.warning("No evaluation metrics available for plotting.")
+        return
+
+    for commodity in summary_metrics["commodity"].unique():
+
+        data = summary_metrics[
+            summary_metrics["commodity"] == commodity
+        ]
+
+        pivot = data.pivot(
+            index="forecast_step",
+            columns="model",
+            values="MAE"
+        )
+
+        ax = pivot.plot(
+            kind="line",
+            marker="o",
+            figsize=(10, 6)
+        )
+
+        ax.set_title(
+            f"{commodity}: MAE by Forecast Step"
+        )
+        ax.set_xlabel("Upcoming Reporting Observation")
+        ax.set_ylabel("MAE (â‚¹ per quintal)")
+        ax.set_xticks(range(1, FORECAST_HORIZON + 1))
+        ax.grid(True, alpha=0.3)
+
+        plt.tight_layout()
+
+        plot_path = (
+            PLOT_DIR /
+            f"{commodity.lower()}_multi_step_mae.png"
+        )
+
+        plt.savefig(plot_path, dpi=150)
+        plt.close()
+
+        logger.info("Saved plot: %s", plot_path)
+
+
+# ---------------------------------------------------------
+# 11. MAIN PIPELINE
+# ---------------------------------------------------------
+
+def main():
+
+    logger.info("=" * 60)
+    logger.info("MULTI-STEP PRICE FORECASTING")
+    logger.info("Forecast horizon: %s reporting observations",
+                FORECAST_HORIZON)
+    logger.info("=" * 60)
+
+    df = load_data()
+
+    backtest_rows = []
+
+    eligible_series = 0
+
+    for (district, commodity), group in df.groupby(
+        ["district", "commodity"]
+    ):
+
+        group = group.sort_values("arrival_date")
+
+        dates = group["arrival_date"].reset_index(drop=True)
+        prices = group[TARGET_COLUMN].to_numpy(dtype=float)
+
+        if len(prices) < MIN_OBSERVATIONS:
+            continue
+
+        eligible_series += 1
+
+        logger.info(
+            "Backtesting %s - %s (%s observations)",
+            district,
+            commodity,
+            len(prices)
+        )
+
+        rows = evaluate_series(
+            district,
+            commodity,
+            dates,
+            prices
+        )
+
+        backtest_rows.extend(rows)
+
+    logger.info(
+        "Eligible district-commodity series: %s",
+        eligible_series
+    )
+
+    # Save detailed backtest predictions.
+    backtest_df = pd.DataFrame(backtest_rows)
+
+    backtest_path = (
+        FORECAST_DIR / "backtest_predictions.csv"
+    )
+
+    backtest_df.to_csv(backtest_path, index=False)
+
+    logger.info("Saved backtest predictions: %s", backtest_path)
+
+    # Calculate and save evaluation metrics.
+    district_metrics, summary_metrics = build_metrics(
+        backtest_df
+    )
+
+    district_metrics_path = (
+        METRICS_DIR / "multi_step_district_metrics.csv"
+    )
+
+    summary_metrics_path = (
+        METRICS_DIR / "multi_step_evaluation_summary.csv"
+    )
+
+    district_metrics.to_csv(
+        district_metrics_path,
+        index=False
+    )
+
+    summary_metrics.to_csv(
+        summary_metrics_path,
+        index=False
+    )
+
+    # Generate forecasts from the latest available observation.
+    final_forecasts = generate_final_forecasts(df)
+
+    forecast_path = (
+        FORECAST_DIR / "multi_step_forecasts.csv"
+    )
+
+    final_forecasts.to_csv(
+        forecast_path,
+        index=False
+    )
+
+    # Plot evaluation results.
+    create_evaluation_plot(summary_metrics)
+
+    logger.info("=" * 60)
+    logger.info("FORECASTING COMPLETED")
+    logger.info("Backtest predictions: %s", len(backtest_df))
+    logger.info("Final forecast rows: %s", len(final_forecasts))
+    logger.info("=" * 60)
+
+    print("\nForecasting completed.")
+    print(f"Eligible series: {eligible_series}")
+    print(f"Backtest predictions: {len(backtest_df)}")
+    print(f"Final forecast rows: {len(final_forecasts)}")
+
+    print("\nFiles created:")
+    print(f"1. {backtest_path}")
+    print(f"2. {district_metrics_path}")
+    print(f"3. {summary_metrics_path}")
+    print(f"4. {forecast_path}")
+
+
+if __name__ == "__main__":
+    main()
+
+
+========== src\model_market_baseline.py ==========
+
+"""Five-reporting-observation mandi-level baseline forecasting.
+
+Input:
+    data/processed/market_panel.parquet
+
+Outputs:
+    output/forecasts/market_backtest_predictions.csv
+    output/forecasts/market_forecasts.csv
+    output/metrics/market_series_metrics.csv
+    output/metrics/market_evaluation_summary.csv
+
+Evaluation:
+    - Eligible mandi-commodity series only
+    - First 80% of supervised observations used for training
+    - Every possible rolling origin in the final 20% evaluated
+    - Five future reporting observations per origin
+    - Model coefficients are fitted once on the initial training window
+      and held fixed during the backtest
+    - Missing reporting days are never filled
+"""
+
+import argparse
+import logging
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+from . import config
+
+log = logging.getLogger(__name__)
+
+KEYS = ["district", "market", "commodity"]
+DATE_COL = "arrival_date"
+PRICE_COL = "mandi_modal_price"
+
+FEATURES = [
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_30",
+]
+
+MODELS = [
+    "Naive",
+    "Lag-7 Reporting Benchmark",
+    "Linear Regression",
+]
+
+FORECAST_HORIZON = 5
+TEST_SIZE = 0.20
+MIN_OBSERVATIONS = 365
+
+
+def load_eligible_series(path):
+    """Load only observed prices from eligible mandi series."""
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Market panel not found: {path}. "
+            "Run python -m src.build_market_panel first."
+        )
+
+    columns = [
+        DATE_COL,
+        *KEYS,
+        PRICE_COL,
+        "observed",
+        "eligible_for_forecasting",
+    ]
+
+    df = pd.read_parquet(path, columns=columns)
+
+    df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors="coerce")
+
+    df = df[
+        (df["observed"] == 1)
+        & (df["eligible_for_forecasting"] == 1)
+    ].copy()
+
+    df[PRICE_COL] = pd.to_numeric(df[PRICE_COL], errors="coerce")
+
+    df = df.dropna(subset=[DATE_COL, *KEYS, PRICE_COL])
+    df = df[df[PRICE_COL] > 0]
+
+    df = df.sort_values([*KEYS, DATE_COL]).reset_index(drop=True)
+
+    if df.duplicated([DATE_COL, *KEYS]).any():
+        raise ValueError("Duplicate observed mandi-day records found.")
+
+    return df
+
+
+def make_training_frame(values):
+    """Create lag features using previous reporting observations."""
+
+    data = pd.DataFrame({"target": values})
+
+    data["lag_1"] = data["target"].shift(1)
+    data["lag_7"] = data["target"].shift(7)
+    data["lag_14"] = data["target"].shift(14)
+    data["lag_30"] = data["target"].shift(30)
+
+    previous = data["target"].shift(1)
+
+    data["rolling_mean_7"] = previous.rolling(7).mean()
+    data["rolling_mean_30"] = previous.rolling(30).mean()
+
+    return data.dropna()
+
+
+def make_next_features(history):
+    """Create one feature row from prices available before a forecast."""
+
+    if len(history) < 30:
+        raise ValueError("At least 30 historical observations are required.")
+
+    return pd.DataFrame([{
+        "lag_1": history[-1],
+        "lag_7": history[-7],
+        "lag_14": history[-14],
+        "lag_30": history[-30],
+        "rolling_mean_7": float(np.mean(history[-7:])),
+        "rolling_mean_30": float(np.mean(history[-30:])),
+    }], columns=FEATURES)
+
+
+def recursive_forecasts(history, linear_model, horizon=FORECAST_HORIZON):
+    """Forecast the next reporting observations recursively."""
+
+    naive_history = list(history)
+    seasonal_history = list(history)
+    linear_history = list(history)
+
+    predictions = {
+        "Naive": [],
+        "Lag-7 Reporting Benchmark": [],
+        "Linear Regression": [],
+    }
+
+    for _ in range(horizon):
+
+        # Naive: repeat the latest known price.
+        naive_value = float(naive_history[-1])
+        predictions["Naive"].append(naive_value)
+        naive_history.append(naive_value)
+
+        # Lag-7: use the seventh previous reporting observation.
+        seasonal_value = float(seasonal_history[-7])
+        predictions["Lag-7 Reporting Benchmark"].append(seasonal_value)
+        seasonal_history.append(seasonal_value)
+
+        # Linear regression: use recursively updated predicted history.
+        features = make_next_features(linear_history)
+        linear_value = float(linear_model.predict(features)[0])
+
+        # Prices cannot be negative. Preserve the raw model result separately
+        # only if a future reporting requirement calls for it.
+        linear_value = max(0.0, linear_value)
+
+        predictions["Linear Regression"].append(linear_value)
+        linear_history.append(linear_value)
+
+    return predictions
+
+
+def calculate_error_sums(actual, predicted):
+    """Return metric components for weighted summary calculations."""
+
+    actual = np.asarray(actual, dtype=float)
+    predicted = np.asarray(predicted, dtype=float)
+
+    errors = actual - predicted
+
+    return {
+        "n_predictions": len(actual),
+        "sum_absolute_error": float(np.abs(errors).sum()),
+        "sum_squared_error": float(np.square(errors).sum()),
+        "sum_absolute_percentage_error": float(
+            (np.abs(errors) / np.abs(actual)).sum() * 100
+        ),
+    }
+
+
+def metrics_from_sums(sums):
+    n = sums["n_predictions"]
+
+    return {
+        "n_predictions": n,
+        "MAE": sums["sum_absolute_error"] / n,
+        "RMSE": np.sqrt(sums["sum_squared_error"] / n),
+        "MAPE": sums["sum_absolute_percentage_error"] / n,
+    }
+
+
+def evaluate_one_series(group, min_observations=MIN_OBSERVATIONS):
+    """Backtest one mandi-commodity series at every possible origin."""
+
+    group = group.sort_values(DATE_COL).reset_index(drop=True)
+
+    values = group[PRICE_COL].to_numpy(dtype=float)
+    dates = pd.to_datetime(group[DATE_COL]).to_numpy()
+
+    if len(values) < min_observations:
+        return None, None, None
+
+    training_frame = make_training_frame(values)
+
+    if len(training_frame) < 100:
+        return None, None, None
+
+    split_index = int(len(training_frame) * (1 - TEST_SIZE))
+
+    if split_index < 1:
+        return None, None, None
+
+    # The first test target is the original observed-price position
+    # represented by the first row in the test part of training_frame.
+    first_test_position = int(training_frame.index[split_index])
+
+    # Need five actual future reporting observations for each origin.
+    if first_test_position + FORECAST_HORIZON > len(values):
+        return None, None, None
+
+    X_train = training_frame.iloc[:split_index][FEATURES]
+    y_train = training_frame.iloc[:split_index]["target"]
+
+    linear_model = LinearRegression()
+    linear_model.fit(X_train, y_train)
+
+    district = group["district"].iloc[0]
+    market = group["market"].iloc[0]
+    commodity = group["commodity"].iloc[0]
+
+    prediction_rows = []
+
+    # Step by one: evaluate every possible origin in the test period.
+    for origin_position in range(
+        first_test_position,
+        len(values) - FORECAST_HORIZON + 1,
+    ):
+
+        history = values[:origin_position]
+
+        forecasts = recursive_forecasts(
+            history,
+            linear_model,
+            FORECAST_HORIZON,
+        )
+
+        origin_date = pd.Timestamp(dates[origin_position - 1])
+
+        for model_name in MODELS:
+            for step in range(1, FORECAST_HORIZON + 1):
+
+                target_position = origin_position + step - 1
+                actual = float(values[target_position])
+                predicted = float(forecasts[model_name][step - 1])
+
+                prediction_rows.append({
+                    "district": district,
+                    "market": market,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "forecast_step": step,
+                    "origin_date": origin_date,
+                    "target_date": pd.Timestamp(dates[target_position]),
+                    "actual_price": actual,
+                    "predicted_price": predicted,
+                    "error": actual - predicted,
+                    "absolute_error": abs(actual - predicted),
+                    "absolute_percentage_error": (
+                        abs(actual - predicted) / abs(actual) * 100
+                    ),
+                })
+
+    if not prediction_rows:
+        return None, None, None
+
+    predictions = pd.DataFrame(prediction_rows)
+
+    # Calculate metrics separately for each model and forecast step.
+    series_metrics = []
+
+    for (model_name, step), part in predictions.groupby(
+        ["model", "forecast_step"]
+    ):
+        sums = calculate_error_sums(
+            part["actual_price"],
+            part["predicted_price"],
+        )
+
+        metric_values = metrics_from_sums(sums)
+
+        series_metrics.append({
+            "district": district,
+            "market": market,
+            "commodity": commodity,
+            "model": model_name,
+            "forecast_step": int(step),
+            **metric_values,
+            **sums,
+        })
+
+    # Final five-reporting-observation forecast.
+    final_forecasts = recursive_forecasts(
+        values,
+        linear_model,
+        FORECAST_HORIZON,
+    )
+
+    latest_date = pd.Timestamp(dates[-1])
+    forecast_rows = []
+
+    for model_name in MODELS:
+        for step in range(1, FORECAST_HORIZON + 1):
+            forecast_rows.append({
+                "district": district,
+                "market": market,
+                "commodity": commodity,
+                "model": model_name,
+                "forecast_origin_date": latest_date,
+                "forecast_step": step,
+                "forecast_price": final_forecasts[model_name][step - 1],
+                "price_unit": "INR_PER_QUINTAL",
+                "target_date": pd.NaT,
+            })
+
+    return (
+        predictions,
+        pd.DataFrame(series_metrics),
+        pd.DataFrame(forecast_rows),
+    )
+
+
+def build_summary(metrics):
+    """Aggregate prediction-level errors, not unweighted series averages."""
+
+    summary_rows = []
+
+    for (commodity, model, step), part in metrics.groupby(
+        ["commodity", "model", "forecast_step"]
+    ):
+        sums = {
+            "n_predictions": int(part["n_predictions"].sum()),
+            "sum_absolute_error": part["sum_absolute_error"].sum(),
+            "sum_squared_error": part["sum_squared_error"].sum(),
+            "sum_absolute_percentage_error": (
+                part["sum_absolute_percentage_error"].sum()
+            ),
+        }
+
+        summary_rows.append({
+            "commodity": commodity,
+            "model": model,
+            "forecast_step": int(step),
+            "n_series": int(
+                part[["district", "market"]].drop_duplicates().shape[0]
+            ),
+            **metrics_from_sums(sums),
+        })
+
+    return pd.DataFrame(summary_rows).sort_values(
+        ["commodity", "forecast_step", "RMSE"]
+    )
+
+
+def main(argv=None):
+
+    parser = argparse.ArgumentParser(description=__doc__)
+
+    parser.add_argument(
+        "--min-obs",
+        type=int,
+        default=config.MIN_OBS_DAYS,
+        help="Minimum observed price days required for eligibility.",
+    )
+
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s: %(message)s",
+    )
+
+    panel_path = config.PROC_DIR / "market_panel.parquet"
+
+    forecast_dir = config.OUTPUT_DIR / "forecasts"
+    metrics_dir = config.OUTPUT_DIR / "metrics"
+
+    forecast_dir.mkdir(parents=True, exist_ok=True)
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+
+    backtest_path = forecast_dir / "market_backtest_predictions.csv"
+    forecasts_path = forecast_dir / "market_forecasts.csv"
+    series_metrics_path = metrics_dir / "market_series_metrics.csv"
+    summary_path = metrics_dir / "market_evaluation_summary.csv"
+
+    log.info("Loading eligible mandi observations.")
+
+    df = load_eligible_series(panel_path)
+
+    groups = list(df.groupby(KEYS, sort=True, observed=True))
+
+    log.info("Eligible mandi-commodity series loaded: %s", len(groups))
+    log.info("Observed price rows: %s", f"{len(df):,}")
+
+    # Remove outputs from a previous run before appending.
+    for path in [
+        backtest_path,
+        forecasts_path,
+        series_metrics_path,
+        summary_path,
+    ]:
+        if path.exists():
+            path.unlink()
+
+    all_series_metrics = []
+    processed = 0
+    skipped = 0
+
+    for (district, market, commodity), group in groups:
+
+        log.info(
+            "Processing %s | %s | %s",
+            district,
+            market,
+            commodity,
+        )
+
+        predictions, metrics, forecasts = evaluate_one_series(
+            group,
+            min_observations=args.min_obs,
+        )
+
+        if predictions is None:
+            skipped += 1
+            continue
+
+        # Append one series at a time to limit memory use.
+        predictions.to_csv(
+            backtest_path,
+            mode="a",
+            header=not backtest_path.exists(),
+            index=False,
+        )
+
+        forecasts.to_csv(
+            forecasts_path,
+            mode="a",
+            header=not forecasts_path.exists(),
+            index=False,
+        )
+
+        all_series_metrics.append(metrics)
+        processed += 1
+
+    if not all_series_metrics:
+        raise RuntimeError("No eligible series could be evaluated.")
+
+    metrics_df = pd.concat(all_series_metrics, ignore_index=True)
+
+    summary_df = build_summary(metrics_df)
+
+    metrics_df.to_csv(series_metrics_path, index=False)
+    summary_df.to_csv(summary_path, index=False)
+
+    log.info("MARKET BASELINE MODELLING COMPLETE")
+    log.info("Series processed: %s", processed)
+    log.info("Series skipped: %s", skipped)
+    log.info("Backtest predictions: %s", backtest_path)
+    log.info("Final forecasts: %s", forecasts_path)
+    log.info("Series metrics: %s", series_metrics_path)
+    log.info("Evaluation summary: %s", summary_path)
+
+    print("\nOVERALL EVALUATION SUMMARY")
+    print(summary_df.round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
+
+
+========== src\model_market_emerging.py ==========
+
+"""Historical backtesting for emerging mandi price series.
+
+Uses series classified as EMERGING_CANDIDATE in market_panel.parquet.
+Evaluates Naive, Moving Average and Simple Exponential Smoothing.
+
+This module produces historical backtest results only.
+It does not issue current operational forecasts.
+"""
+
+import logging
+
+import numpy as np
+import pandas as pd
+
+from . import config
+
+
+log = logging.getLogger(__name__)
+
+KEYS = ["district", "market", "commodity"]
+DATE_COL = "arrival_date"
+PRICE_COL = "mandi_modal_price"
+
+HORIZON = 5
+MIN_OBSERVATIONS = 30
+TRAIN_FRACTION = 0.70
+MOVING_AVERAGE_WINDOW = 7
+SES_ALPHA = 0.30
+
+MODELS = [
+    "Naive",
+    "Moving Average",
+    "Simple Exponential Smoothing",
+]
+
+
+def load_emerging_series(path):
+    """Load recent emerging series from the market panel."""
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Market panel not found: {path}. "
+            "Run python -m src.build_market_panel first."
+        )
+
+    columns = [
+        DATE_COL,
+        *KEYS,
+        PRICE_COL,
+        "observed",
+        "history_status",
+        "reporting_status",
+        "series_status",
+    ]
+
+    df = pd.read_parquet(path, columns=columns)
+
+    df[DATE_COL] = pd.to_datetime(
+        df[DATE_COL], errors="coerce"
+    )
+
+    df[PRICE_COL] = pd.to_numeric(
+        df[PRICE_COL], errors="coerce"
+    )
+
+    df = df[
+        (df["observed"] == 1)
+        & (df["series_status"] == "EMERGING_CANDIDATE")
+    ].copy()
+
+    df = df.dropna(
+        subset=[DATE_COL, *KEYS, PRICE_COL]
+    )
+
+    df = df[df[PRICE_COL] > 0]
+
+    df = df.sort_values(
+        [*KEYS, DATE_COL]
+    ).reset_index(drop=True)
+
+    if df.duplicated([DATE_COL, *KEYS]).any():
+        raise ValueError(
+            "Duplicate observed mandi-day records found."
+        )
+
+    return df
+
+
+def forecast_naive(history, horizon):
+    """Repeat the latest observed price."""
+
+    return [float(history[-1])] * horizon
+
+
+def forecast_moving_average(history, horizon):
+    """Recursively forecast using the latest seven observations."""
+
+    values = list(history)
+    forecasts = []
+
+    for _ in range(horizon):
+        prediction = float(
+            np.mean(values[-MOVING_AVERAGE_WINDOW:])
+        )
+
+        forecasts.append(prediction)
+        values.append(prediction)
+
+    return forecasts
+
+
+def forecast_ses(history, horizon):
+    """Simple exponential smoothing with fixed alpha."""
+
+    level = float(history[0])
+
+    for value in history[1:]:
+        level = (
+            SES_ALPHA * float(value)
+            + (1 - SES_ALPHA) * level
+        )
+
+    return [level] * horizon
+
+
+def generate_forecasts(history):
+    """Generate forecasts from all three methods."""
+
+    return {
+        "Naive": forecast_naive(history, HORIZON),
+        "Moving Average": forecast_moving_average(
+            history, HORIZON
+        ),
+        "Simple Exponential Smoothing": forecast_ses(
+            history, HORIZON
+        ),
+    }
+
+
+def evaluate_series(group):
+    """Evaluate one emerging series at every possible origin."""
+
+    group = group.sort_values(
+        DATE_COL
+    ).reset_index(drop=True)
+
+    values = group[PRICE_COL].to_numpy(dtype=float)
+    dates = pd.to_datetime(group[DATE_COL]).to_numpy()
+
+    n = len(values)
+
+    if n < MIN_OBSERVATIONS:
+        return None
+
+    first_origin = max(
+        MOVING_AVERAGE_WINDOW,
+        int(np.floor(n * TRAIN_FRACTION)),
+    )
+
+    last_origin = n - HORIZON
+
+    if first_origin > last_origin:
+        return None
+
+    district = group["district"].iloc[0]
+    market = group["market"].iloc[0]
+    commodity = group["commodity"].iloc[0]
+
+    rows = []
+
+    for origin_position in range(
+        first_origin, last_origin + 1
+    ):
+
+        history = values[:origin_position]
+
+        forecasts = generate_forecasts(history)
+
+        origin_date = pd.Timestamp(
+            dates[origin_position - 1]
+        )
+
+        for model_name, predictions in forecasts.items():
+
+            for step in range(1, HORIZON + 1):
+
+                target_position = (
+                    origin_position + step - 1
+                )
+
+                actual = float(values[target_position])
+                predicted = float(predictions[step - 1])
+
+                rows.append({
+                    "district": district,
+                    "market": market,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "origin_date": origin_date,
+                    "forecast_step": step,
+                    "target_date": pd.Timestamp(
+                        dates[target_position]
+                    ),
+                    "actual_price": actual,
+                    "predicted_price": predicted,
+                    "error": actual - predicted,
+                    "absolute_error": abs(
+                        actual - predicted
+                    ),
+                    "absolute_percentage_error": (
+                        abs(actual - predicted)
+                        / abs(actual) * 100
+                    ),
+                })
+
+    return pd.DataFrame(rows)
+
+
+def build_summary(predictions):
+    """Calculate pooled prediction-level evaluation metrics."""
+
+    summary = []
+
+    for (commodity, model, step), part in predictions.groupby(
+        ["commodity", "model", "forecast_step"]
+    ):
+
+        errors = (
+            part["actual_price"].to_numpy()
+            - part["predicted_price"].to_numpy()
+        )
+
+        actual = part["actual_price"].to_numpy()
+
+        summary.append({
+            "commodity": commodity,
+            "model": model,
+            "forecast_step": int(step),
+            "n_series": int(
+                part[KEYS].drop_duplicates().shape[0]
+            ),
+            "n_predictions": len(part),
+            "MAE": float(np.mean(np.abs(errors))),
+            "RMSE": float(np.sqrt(np.mean(errors ** 2))),
+            "MAPE": float(
+                np.mean(np.abs(errors) / np.abs(actual)) * 100
+            ),
+        })
+
+    return pd.DataFrame(summary).sort_values(
+        ["commodity", "forecast_step", "MAE"]
+    )
+
+
+def main():
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s: %(message)s",
+    )
+
+    panel_path = (
+        config.PROC_DIR / "market_panel.parquet"
+    )
+
+    output_dir = config.OUTPUT_DIR / "metrics"
+    forecast_dir = config.OUTPUT_DIR / "forecasts"
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    forecast_dir.mkdir(parents=True, exist_ok=True)
+
+    log.info("Loading emerging mandi series.")
+
+    df = load_emerging_series(panel_path)
+
+    groups = list(
+        df.groupby(KEYS, sort=True, observed=True)
+    )
+
+    log.info(
+        "Emerging candidate series loaded: %s",
+        len(groups),
+    )
+
+    log.info(
+        "Observed price rows: %s",
+        f"{len(df):,}",
+    )
+
+    all_predictions = []
+    skipped = 0
+
+    for key, group in groups:
+
+        log.info(
+            "Evaluating %s | %s | %s",
+            key[0], key[1], key[2],
+        )
+
+        result = evaluate_series(group)
+
+        if result is None or result.empty:
+            skipped += 1
+            continue
+
+        all_predictions.append(result)
+
+    if not all_predictions:
+        raise RuntimeError(
+            "No emerging series could be evaluated."
+        )
+
+    predictions = pd.concat(
+        all_predictions, ignore_index=True
+    )
+
+    summary = build_summary(predictions)
+
+    predictions_path = (
+        forecast_dir / "emerging_backtest_predictions.csv"
+    )
+
+    summary_path = (
+        output_dir / "emerging_evaluation_summary.csv"
+    )
+
+    predictions.to_csv(
+        predictions_path, index=False
+    )
+
+    summary.to_csv(
+        summary_path, index=False
+    )
+
+    log.info("EMERGING SERIES EVALUATION COMPLETE")
+    log.info("Series evaluated: %s", len(all_predictions))
+    log.info("Series skipped: %s", skipped)
+    log.info("Backtest predictions: %s", predictions_path)
+    log.info("Evaluation summary: %s", summary_path)
+
+    print("\nEMERGING SERIES EVALUATION SUMMARY")
+    print(summary.round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Write-Output "`n========== CONFIG =========="
+Get-Content .\src\config.py
+
+Write-Output "`n========== LIVE AGGREGATION COLUMNS =========="
+@'
+import pandas as pd
+from pathlib import Path
+
+files = {
+    "historical_market_panel": Path("data/processed/market_panel.parquet"),
+    "live_market_daily": Path("data/intermediate/agmarknet_live/live_market_daily.csv"),
+    "live_district_daily": Path("data/intermediate/agmarknet_live/live_district_daily.csv"),
+}
+
+for name, path in files.items():
+    print(f"\n--- {name}: {path} ---")
+    if not path.exists():
+        print("NOT FOUND")
+        continue
+
+    if path.suffix == ".parquet":
+        df = pd.read_parquet(path)
+    else:
+        df = pd.read_csv(path)
+
+    print("Shape:", df.shape)
+    print("Columns:", df.columns.tolist())
+    print(df.head(3).to_string(index=False))
+
+    for col in ["arrival_date", "date"]:
+        if col in df.columns:
+            print("Date range:", df[col].min(), "to", df[col].max())
+            break
+'@ | python -
+
+========== CONFIG ==========
+
+"""
+Central configuration for Maharashtra Daily Crop Price Forecasting.
+
+Edit project settings here rather than hardcoding them in individual modules.
+"""
+
+from pathlib import Path
+
+# ============================================================
+# 1. PROJECT DIRECTORIES
+# ============================================================
+
+ROOT = Path(__file__).resolve().parent.parent
+
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+INTERIM_DIR = DATA_DIR / "intermediate"
+PROC_DIR = DATA_DIR / "processed"
+EXTERNAL_DIR = DATA_DIR / "external"
+
+REPORT_DIR = ROOT / "reports" / "data_quality"
+LOG_DIR = ROOT / "logs"
+OUTPUT_DIR = ROOT / "output"
+
+DISTRICT_MAP = ROOT / "config" / "district_map.csv"
+
+# Future operational outputs
+FORECAST_DIR = OUTPUT_DIR / "forecasts"
+METRICS_DIR = OUTPUT_DIR / "metrics"
+PLOT_DIR = OUTPUT_DIR / "plots"
+
+# ============================================================
+# 2. DATA SOURCE
+# ============================================================
+
+DATA_SOURCE = "AGMARKNET"
+DATA_SOURCE_TYPE = "THIRD_PARTY_HISTORICAL_COPY"
+
+HF_REPO_ID = (
+    "DHIVAKARNAIDUSUNKARI/"
+    "mandi-india-daily-prices-2001-2026"
+)
+
+# ============================================================
+# 3. PROJECT SCOPE
+# ============================================================
+
+STATE = "MAHARASHTRA"
+
+COMMODITIES = ("WHEAT", "MAIZE")
+
+START_DATE = "2015-01-01"
+
+# Upper date filter only; actual coverage depends on
+# the latest observation available in the source.
+END_DATE = "2026-12-31"
+
+# ============================================================
+# 4. FORECAST CONFIGURATION
+# ============================================================
+
+# Provisional one-day forecast horizon.
+FORECAST_HORIZON_DAYS = 1
+
+# To be confirmed with the company:
+# CALENDAR_DAY or NEXT_OBSERVED_MARKET_DAY
+FORECAST_HORIZON_TYPE = "TO_BE_CONFIRMED"
+
+PRICE_UNIT = "INR_PER_QUINTAL"
+
+# Existing target column retained for compatibility.
+TARGET_COLUMN = "district_modal_price"
+
+# Current aggregation definition:
+# Mean of reporting mandi-day prices within a district-day.
+TARGET_PRICE_DEFINITION = "MEAN_OF_REPORTING_MANDI_PRICES"
+
+# Source-level price used to construct the current target.
+SOURCE_PRICE_FIELD = "modal_price"
+
+# ============================================================
+# 5. DATA FILES
+# ============================================================
+
+RAW_FILTERED = INTERIM_DIR / "maha_wheat_maize_raw.parquet"
+
+CLEAN_FILE = INTERIM_DIR / "prices_clean.parquet"
+
+MARKET_DAILY = PROC_DIR / "market_daily.csv"
+
+DISTRICT_DAILY = PROC_DIR / "district_daily.csv"
+
+DISTRICT_PANEL = PROC_DIR / "district_panel.csv"
+
+# Future forecast output
+FORECAST_FILE = FORECAST_DIR / "daily_price_forecasts.csv"
+
+# ============================================================
+# 6. DATA QUALITY SETTINGS
+# ============================================================
+
+# Outlier thresholds relative to rolling median.
+OUTLIER_LOW = 0.4
+OUTLIER_HIGH = 2.5
+
+OUTLIER_WINDOW_DAYS = 31
+
+# Preserve the current outlier method until clean.py
+# is reviewed and its look-ahead implications are addressed.
+OUTLIER_METHOD = "CENTERED_ROLLING_MEDIAN"
+
+# Minimum observed days required for a district-commodity
+# series to enter the modelling panel.
+MIN_OBS_DAYS = 365
+
+# Maximum acceptable age of the latest observation
+# before a stale-data warning is raised.
+STALE_WARNING_DAYS = 7
+
+# ============================================================
+# 7. MODEL EVALUATION SETTINGS
+# ============================================================
+
+TEST_SIZE = 0.20
+
+RANDOM_STATE = 42
+
+# Minimum historical observations for model training.
+MIN_TRAIN_OBS = 365
+
+# Future rolling-origin validation configuration.
+VALIDATION_METHOD = "EXPANDING_WINDOW"
+
+# ============================================================
+# 8. LOGGING SETTINGS
+# ============================================================
+
+LOG_LEVEL = "INFO"
+
+LOG_FILE = LOG_DIR / "price_forecasting.log"
+
+# ============================================================
+# 9. CREATE REQUIRED DIRECTORIES
+# ============================================================
+
+for directory in [
+    RAW_DIR,
+    INTERIM_DIR,
+    PROC_DIR,
+    EXTERNAL_DIR,
+    REPORT_DIR,
+    LOG_DIR,
+    OUTPUT_DIR,
+    FORECAST_DIR,
+    METRICS_DIR,
+    PLOT_DIR,
+]:
+    directory.mkdir(parents=True, exist_ok=True)
+
+========== LIVE AGGREGATION COLUMNS ==========
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+import re
+from pathlib import Path
+
+inventory = pd.read_csv(
+    "data/external/agmarknet_maharashtra_markets.csv"
+)
+
+historical = pd.read_parquet(
+    "data/processed/market_panel.parquet",
+    columns=["market", "district", "commodity"]
+)
+
+live = pd.read_csv(
+    "data/intermediate/agmarknet_live/live_market_daily.csv"
+)
+
+def normalize(value):
+    if pd.isna(value):
+        return ""
+    value = str(value).lower().strip()
+    value = re.sub(r"\b(apmc|market|mandi)\b", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return " ".join(value.split())
+
+historical_markets = set(
+    historical["market"].dropna().map(normalize)
+)
+
+inventory["normalized_name"] = inventory["mkt_name"].map(normalize)
+live["normalized_name"] = live["market_name"].map(normalize)
+
+print("\n========== INVENTORY ==========")
+print("Columns:", inventory.columns.tolist())
+print("Rows:", len(inventory))
+print(inventory.head(5).to_string(index=False))
+
+print("\n========== MARKET NAME MATCHING ==========")
+inventory_unique = inventory[
+    ["id", "mkt_name", "district_id", "normalized_name"]
+].drop_duplicates()
+
+inventory_unique["historical_name_match"] = (
+    inventory_unique["normalized_name"].isin(historical_markets)
+)
+
+print("Unique inventory markets:", len(inventory_unique))
+print("Exact normalized matches:",
+      inventory_unique["historical_name_match"].sum())
+print("Unmatched inventory markets:")
+print(
+    inventory_unique.loc[
+        ~inventory_unique["historical_name_match"],
+        ["id", "mkt_name", "district_id"]
+    ].head(40).to_string(index=False)
+)
+
+print("\n========== LIVE MARKET MATCHING ==========")
+live_unique = live[
+    ["market_id", "market_name", "district_id", "normalized_name"]
+].drop_duplicates()
+
+live_unique["historical_name_match"] = (
+    live_unique["normalized_name"].isin(historical_markets)
+)
+
+print("Unique live markets:", len(live_unique))
+print("Exact normalized matches:",
+      live_unique["historical_name_match"].sum())
+print("Unmatched live markets:")
+print(
+    live_unique.loc[
+        ~live_unique["historical_name_match"],
+        ["market_id", "market_name", "district_id"]
+    ].head(40).to_string(index=False)
+)
+
+print("\n========== DISTRICTS ==========")
+print("Historical districts:")
+print(sorted(historical["district"].dropna().unique()))
+
+print("\nInventory district IDs and market counts:")
+print(
+    inventory.groupby("district_id")["id"]
+    .nunique()
+    .sort_index()
+    .to_string()
+)
+
+district_map = Path("config/district_map.csv")
+if district_map.exists():
+    dm = pd.read_csv(district_map)
+    print("\nDistrict map columns:", dm.columns.tolist())
+    print(dm.head(40).to_string(index=False))
+else:
+    print("\nconfig/district_map.csv NOT FOUND")
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+import re
+from difflib import SequenceMatcher
+
+historical = pd.read_parquet(
+    "data/processed/market_panel.parquet",
+    columns=["market", "district", "commodity"]
+)
+
+live = pd.read_csv(
+    "data/intermediate/agmarknet_live/live_market_daily.csv"
+)
+
+def normalize(value):
+    if pd.isna(value):
+        return ""
+    value = str(value).lower().strip()
+    value = re.sub(r"\b(apmc|market|mandi)\b", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return " ".join(value.split())
+
+hist = (
+    historical[["market", "district"]]
+    .dropna()
+    .drop_duplicates()
+    .copy()
+)
+hist["normalized"] = hist["market"].map(normalize)
+
+live_unique = (
+    live[["market_id", "market_name", "district_id"]]
+    .drop_duplicates()
+    .copy()
+)
+live_unique["normalized"] = live_unique["market_name"].map(normalize)
+
+historical_names = hist["normalized"].drop_duplicates().tolist()
+
+unmatched = live_unique[
+    ~live_unique["normalized"].isin(historical_names)
+]
+
+print("Unmatched live markets:", len(unmatched))
+
+for _, row in unmatched.iterrows():
+    scores = []
+    for name in historical_names:
+        score = SequenceMatcher(
+            None, row["normalized"], name
+        ).ratio()
+        scores.append((score, name))
+
+    top = sorted(scores, reverse=True)[:3]
+
+    print(
+        f"\nLIVE: {row['market_name']} "
+        f"| ID: {row['market_id']} "
+        f"| District ID: {row['district_id']}"
+    )
+
+    for score, name in top:
+        details = hist[hist["normalized"] == name][
+            ["market", "district"]
+        ].drop_duplicates()
+
+        print(f"  Candidate ({score:.2f}):")
+        print(details.to_string(index=False))
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+import re
+
+inventory = pd.read_csv("data/external/agmarknet_maharashtra_markets.csv")
+historical = pd.read_parquet(
+    "data/processed/market_panel.parquet",
+    columns=["market", "district"]
+).drop_duplicates()
+
+def norm(x):
+    if pd.isna(x):
+        return ""
+    x = str(x).lower().strip()
+    x = re.sub(r"\b(apmc|market|mandi)\b", " ", x)
+    x = re.sub(r"[^a-z0-9]+", " ", x)
+    return " ".join(x.split())
+
+inventory["key"] = inventory["mkt_name"].map(norm)
+historical["key"] = historical["market"].map(norm)
+
+matched = inventory.merge(
+    historical[["key", "district"]].drop_duplicates(),
+    on="key",
+    how="inner"
+)
+
+print("\n========== DISTRICT ID CROSSWALK ==========")
+
+for district_id, group in matched.groupby("district_id"):
+    counts = group["district"].value_counts()
+    print(
+        f"\nDistrict ID: {district_id} | "
+        f"Historical districts: {counts.to_dict()}"
+    )
+    print(
+        group[["mkt_name", "district"]]
+        .drop_duplicates()
+        .head(5)
+        .to_string(index=False)
+    )
+
+print("\n========== UNMAPPED DISTRICT IDS ==========")
+all_ids = set(inventory["district_id"].dropna().unique())
+matched_ids = set(matched["district_id"].dropna().unique())
+
+print(sorted(all_ids - matched_ids))
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+import re
+
+inventory = pd.read_csv(
+    "data/external/agmarknet_maharashtra_markets.csv"
+)
+
+historical = pd.read_parquet(
+    "data/processed/market_panel.parquet",
+    columns=["market", "district", "commodity"]
+).drop_duplicates()
+
+def norm(x):
+    if pd.isna(x):
+        return ""
+    x = str(x).lower().strip()
+    x = re.sub(r"\b(apmc|market|mandi)\b", " ", x)
+    x = re.sub(r"[^a-z0-9]+", " ", x)
+    return " ".join(x.split())
+
+inventory["key"] = inventory["mkt_name"].map(norm)
+historical["key"] = historical["market"].map(norm)
+
+print("\n========== UNMAPPED DISTRICT IDS ==========")
+for district_id in [350, 366, 370]:
+    print(f"\nDistrict ID: {district_id}")
+    print(
+        inventory.loc[
+            inventory["district_id"] == district_id,
+            ["id", "mkt_name"]
+        ].to_string(index=False)
+    )
+
+print("\n========== DISTRICT ID 347 ==========")
+print(
+    inventory.loc[
+        inventory["district_id"] == 347,
+        ["id", "mkt_name"]
+    ].to_string(index=False)
+)
+
+print("\nHistorical records for Dharashiv/Murum markets:")
+print(
+    historical.loc[
+        historical["key"].str.contains("dharashiv|murum", na=False),
+        ["market", "district", "commodity"]
+    ].drop_duplicates()
+    .sort_values(["market", "district"])
+    .to_string(index=False)
+)
+
+print("\n========== AMBIGUOUS HISTORICAL MARKET NAMES ==========")
+district_counts = (
+    historical.groupby("key")["district"].nunique()
+)
+ambiguous = district_counts[district_counts > 1].index
+
+print(
+    historical.loc[
+        historical["key"].isin(ambiguous),
+        ["market", "district"]
+    ].drop_duplicates()
+    .sort_values(["key", "district"])
+    .to_string(index=False)
+)
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+import re
+
+historical = pd.read_parquet(
+    "data/processed/market_panel.parquet",
+    columns=["market", "district", "commodity"]
+).drop_duplicates()
+
+def norm(x):
+    if pd.isna(x):
+        return ""
+    x = str(x).lower().strip()
+    x = re.sub(r"\b(apmc|market|mandi)\b", " ", x)
+    x = re.sub(r"[^a-z0-9]+", " ", x)
+    return " ".join(x.split())
+
+historical["key"] = historical["market"].map(norm)
+
+district_counts = historical.groupby("key")["district"].nunique()
+ambiguous = district_counts[district_counts > 1].index
+
+print("Ambiguous normalized historical market names:")
+if len(ambiguous) == 0:
+    print("None")
+else:
+    print(
+        historical.loc[
+            historical["key"].isin(ambiguous),
+            ["key", "market", "district"]
+        ]
+        .drop_duplicates()
+        .sort_values(["key", "district"])
+        .to_string(index=False)
+    )
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+import re
+from pathlib import Path
+
+ROOT = Path(".")
+CONFIG = ROOT / "config"
+CONFIG.mkdir(exist_ok=True)
+
+INVENTORY = ROOT / "data/external/agmarknet_maharashtra_markets.csv"
+HISTORICAL = ROOT / "data/processed/market_panel.parquet"
+
+# --------------------------------------------------
+# 1. Load source data
+# --------------------------------------------------
+inventory = pd.read_csv(INVENTORY)
+historical = pd.read_parquet(
+    HISTORICAL,
+    columns=["market", "district"]
+).drop_duplicates()
+
+required_inventory = {"id", "mkt_name", "district_id"}
+missing = required_inventory - set(inventory.columns)
+
+if missing:
+    raise ValueError(f"Inventory is missing columns: {sorted(missing)}")
+
+# --------------------------------------------------
+# 2. Normalize names for exact matching only
+# --------------------------------------------------
+def norm(value):
+    if pd.isna(value):
+        return ""
+    value = str(value).lower().strip()
+    value = re.sub(r"\b(apmc|market|mandi)\b", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return " ".join(value.split())
+
+# Historical Murum label is a known district-label
+# inconsistency for the Dharashiv market.
+def canonical_district(value):
+    if pd.isna(value):
+        return None
+    value = str(value).strip()
+    if value.lower() == "murum":
+        return "Dharashiv"
+    return value
+
+historical["name_key"] = historical["market"].map(norm)
+historical["canonical_district"] = historical["district"].map(
+    canonical_district
+)
+
+# One row per normalized market key.
+historical_lookup = {}
+
+for key, group in historical.groupby("name_key"):
+    if not key:
+        continue
+
+    districts = sorted(group["canonical_district"].dropna().unique())
+    markets = sorted(group["market"].dropna().unique())
+    original_districts = sorted(group["district"].dropna().unique())
+
+    historical_lookup[key] = {
+        "districts": districts,
+        "markets": markets,
+        "original_districts": original_districts
+    }
+
+# --------------------------------------------------
+# 3. Build market crosswalk
+# --------------------------------------------------
+rows = []
+
+for _, market in inventory.iterrows():
+    market_id = market["id"]
+    agmarknet_name = str(market["mkt_name"]).strip()
+    district_id = market["district_id"]
+    key = norm(agmarknet_name)
+
+    match = historical_lookup.get(key)
+
+    historical_market = None
+    historical_district = None
+    original_districts = None
+    canonical = None
+
+    if match is None:
+        status = "NO_HISTORICAL_MATCH"
+        note = "No exact normalized historical market-name match."
+
+    elif len(match["districts"]) > 1:
+        status = "AMBIGUOUS_HISTORICAL_MATCH"
+        note = "Normalized market name maps to multiple canonical districts."
+
+    else:
+        status = "EXACT_NORMALIZED_MATCH"
+        historical_market = " | ".join(match["markets"])
+        historical_district = " | ".join(match["original_districts"])
+        original_districts = historical_district
+        canonical = match["districts"][0]
+        note = "Exact normalized market-name match."
+
+        if "Murum" in match["original_districts"]:
+            note += " Historical Murum label canonicalized to Dharashiv."
+
+    rows.append({
+        "market_id": market_id,
+        "agmarknet_market_name": agmarknet_name,
+        "district_id": district_id,
+        "historical_market_name": historical_market,
+        "historical_district_original": original_districts,
+        "canonical_district": canonical,
+        "mapping_status": status,
+        "mapping_note": note
+    })
+
+market_crosswalk = pd.DataFrame(rows)
+
+market_path = CONFIG / "agmarknet_market_crosswalk.csv"
+market_crosswalk.to_csv(market_path, index=False)
+
+# --------------------------------------------------
+# 4. Build district crosswalk
+# --------------------------------------------------
+district_rows = []
+
+for district_id in sorted(inventory["district_id"].dropna().unique()):
+    matched = market_crosswalk[
+        (market_crosswalk["district_id"] == district_id)
+        & (market_crosswalk["mapping_status"] == "EXACT_NORMALIZED_MATCH")
+    ]
+
+    canonical_names = sorted(
+        matched["canonical_district"].dropna().unique()
+    )
+
+    if len(canonical_names) == 1:
+        canonical = canonical_names[0]
+        status = "MATCHED_FROM_MARKET_CROSSWALK"
+        note = "Derived from exact market-name matches."
+
+    elif len(canonical_names) > 1:
+        canonical = None
+        status = "REVIEW_DISTRICT_CONFLICT"
+        note = "Exact market matches point to multiple historical districts."
+
+    else:
+        canonical = None
+        status = "UNRESOLVED"
+        note = "No exact historical market match available."
+
+    # Explicitly resolve known district IDs.
+    if str(district_id) == "347":
+        canonical = "Dharashiv"
+        status = "RESOLVED_MANUAL"
+        note = (
+            "AGMARKNET district ID 347; historical Murum label "
+            "is canonicalized to Dharashiv."
+        )
+
+    elif str(district_id) == "350":
+        canonical = "Gondia"
+        status = "PROVISIONAL_VERIFY"
+        note = "Provisional geographic mapping; verify official district label."
+
+    elif str(district_id) == "366":
+        canonical = "Ratnagiri"
+        status = "PROVISIONAL_VERIFY"
+        note = "Provisional geographic mapping; verify official district label."
+
+    elif str(district_id) == "370":
+        canonical = "Sindhudurg"
+        status = "PROVISIONAL_VERIFY"
+        note = "Provisional geographic mapping; verify official district label."
+
+    elif str(district_id) == "746":
+        canonical = "Thane"
+        status = "RESOLVED_MANUAL"
+        note = "Previously matched to historical Thane markets."
+
+    district_rows.append({
+        "district_id": district_id,
+        "canonical_district": canonical,
+        "mapping_status": status,
+        "mapping_note": note
+    })
+
+district_crosswalk = pd.DataFrame(district_rows)
+
+district_path = CONFIG / "agmarknet_district_crosswalk.csv"
+district_crosswalk.to_csv(district_path, index=False)
+
+# --------------------------------------------------
+# 5. Print audit summary
+# --------------------------------------------------
+print("\nMARKET CROSSWALK")
+print("----------------")
+print("Inventory markets:", len(inventory))
+print(market_crosswalk["mapping_status"].value_counts().to_string())
+
+print("\nDISTRICT CROSSWALK")
+print("------------------")
+print(district_crosswalk.to_string(index=False))
+
+print("\nFILES CREATED")
+print("-------------")
+print(market_path)
+print(district_path)
+
+print("\nCHECKS")
+print("------")
+print("Duplicate market IDs:", market_crosswalk["market_id"].duplicated().sum())
+print("Missing market IDs:", market_crosswalk["market_id"].isna().sum())
+print("District IDs covered:", district_crosswalk["district_id"].nunique())
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+path = Path("config/agmarknet_district_crosswalk.csv")
+df = pd.read_csv(path)
+
+df["district_id"] = pd.to_numeric(
+    df["district_id"], errors="raise"
+).astype(int)
+
+overrides = {
+    347: (
+        "Dharashiv",
+        "RESOLVED_MANUAL",
+        "Historical Murum district label is canonicalized to Dharashiv."
+    ),
+    350: (
+        "Gondia",
+        "PROVISIONAL_VERIFY",
+        "Provisional geographic mapping; official district label still needs verification."
+    ),
+    366: (
+        "Ratnagiri",
+        "PROVISIONAL_VERIFY",
+        "Provisional geographic mapping; official district label still needs verification."
+    ),
+    370: (
+        "Sindhudurg",
+        "PROVISIONAL_VERIFY",
+        "Provisional geographic mapping; official district label still needs verification."
+    ),
+    746: (
+        "Thane",
+        "RESOLVED_MANUAL",
+        "Previously matched to historical Thane markets."
+    )
+}
+
+for district_id, (name, status, note) in overrides.items():
+    mask = df["district_id"] == district_id
+    if mask.sum() != 1:
+        raise ValueError(
+            f"Expected exactly one row for district ID {district_id}; found {mask.sum()}"
+        )
+
+    df.loc[mask, "canonical_district"] = name
+    df.loc[mask, "mapping_status"] = status
+    df.loc[mask, "mapping_note"] = note
+
+df.to_csv(path, index=False)
+
+print(df.to_string(index=False))
+print("\nStatus counts:")
+print(df["mapping_status"].value_counts().to_string())
+print("\nDuplicate district IDs:", df["district_id"].duplicated().sum())
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+path = Path("config/agmarknet_district_crosswalk.csv")
+df = pd.read_csv(path)
+
+df["district_id"] = pd.to_numeric(
+    df["district_id"], errors="raise"
+).astype(int)
+
+overrides = {
+    347: (
+        "Dharashiv",
+        "RESOLVED_MANUAL",
+        "Historical Murum district label is canonicalized to Dharashiv."
+    ),
+    350: (
+        "Gondia",
+        "PROVISIONAL_VERIFY",
+        "Provisional geographic mapping; official district label still needs verification."
+    ),
+    366: (
+        "Ratnagiri",
+        "PROVISIONAL_VERIFY",
+        "Provisional geographic mapping; official district label still needs verification."
+    ),
+    370: (
+        "Sindhudurg",
+        "PROVISIONAL_VERIFY",
+        "Provisional geographic mapping; official district label still needs verification."
+    ),
+    746: (
+        "Thane",
+        "RESOLVED_MANUAL",
+        "Previously matched to historical Thane markets."
+    )
+}
+
+for district_id, (name, status, note) in overrides.items():
+    mask = df["district_id"] == district_id
+    if mask.sum() != 1:
+        raise ValueError(
+            f"Expected exactly one row for district ID {district_id}; found {mask.sum()}"
+        )
+
+    df.loc[mask, "canonical_district"] = name
+    df.loc[mask, "mapping_status"] = status
+    df.loc[mask, "mapping_note"] = note
+
+df.to_csv(path, index=False)
+
+print(df.to_string(index=False))
+print("\nStatus counts:")
+print(df["mapping_status"].value_counts().to_string())
+print("\nDuplicate district IDs:", df["district_id"].duplicated().sum())
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+crosswalk = pd.read_csv("config/agmarknet_market_crosswalk.csv")
+
+candidates = [
+    (145, "Ahmednagar", "Ahmednagar", 0.67, "Possible spelling/name alias; verify."),
+    (548, "Chopada", "Jalgaon", 0.92, "Likely spelling alias; verify."),
+    (550, "Chandvad", "Nashik", 0.88, "Likely spelling alias; verify."),
+    (577, "Yeotmal", "Yavatmal", 0.67, "Possible historical spelling alias; verify."),
+    (1363, "Ambejaogai", "Beed", 0.95, "Likely spelling alias; verify."),
+    (1366, "Parali Vaijyanath", "Beed", 0.90, "Likely spelling alias; verify."),
+    (1632, None, None, None, "No reliable historical candidate identified."),
+    (1959, None, None, None, "No reliable historical candidate identified."),
+    (2162, "Washim (Ansing)", "Washim", 0.36, "Possible sub-yard alias; verify market identity."),
+    (3973, "Dondaicha (Sindhkheda)", "Dhule", 0.39, "Private market; do not assume same market."),
+    (3981, "Shantilal Jain Agro", "Jalgaon", 0.51, "Possible private-market alias; verify."),
+    (3997, "Shekari Krushi Khajgi Bazar APMC", "Yavatmal", 0.74, "Possible same private market; verify."),
+    (4002, "Yashika Agro Marketing", "Jalgaon", 0.68, "Possible same private market; verify."),
+    (4004, "Maharaja Agresen Private Krushi Utappan Bazar Sama", "Buldhana", 0.82, "Possible same private market; verify."),
+    (4010, "BSK Krishi Bazar Private Ltd", "Buldhana", 0.69, "Possible same private market; verify."),
+    (4011, "Krushna Krishi Bazar", "Washim", 0.85, "Likely same private market; verify."),
+    (4012, "Jaykissan Krushi Uttpan Khajgi Bazar", "Buldhana", 0.76, "Possible same private market; verify."),
+    (4018, "Mahesh Krushi Utpanna Bazar, Digras", "Yavatmal", 0.84, "Likely same private market; verify."),
+    (4025, "Om Chaitanya Multistate Agro Purpose CoOp Society", "Ahmednagar", 0.80, "Likely same private market; verify."),
+    (4038, "Shivsiddha Govind Producer Company Limited Sanchal", "Nashik", 0.63, "Possible same private market; verify.")
+]
+
+lookup = crosswalk.set_index("market_id")
+
+rows = []
+
+for market_id, historical_name, district, score, note in candidates:
+    if market_id not in lookup.index:
+        raise ValueError(f"Market ID {market_id} not found in crosswalk.")
+
+    source = lookup.loc[market_id]
+
+    rows.append({
+        "market_id": market_id,
+        "agmarknet_market_name": source["agmarknet_market_name"],
+        "district_id": source["district_id"],
+        "candidate_historical_market": historical_name,
+        "candidate_historical_district": district,
+        "similarity_score": score,
+        "review_status": "REVIEW_REQUIRED",
+        "review_note": note
+    })
+
+review = pd.DataFrame(rows)
+
+output = Path("config/agmarknet_market_alias_review.csv")
+review.to_csv(output, index=False)
+
+print("Alias review queue created:", output)
+print("Candidate records:", len(review))
+print("\nReview queue:")
+print(review.to_string(index=False))
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+crosswalk_path = Path("config/agmarknet_market_crosswalk.csv")
+district_path = Path("config/agmarknet_district_crosswalk.csv")
+panel_path = Path("data/processed/market_panel.parquet")
+
+cw = pd.read_csv(crosswalk_path)
+districts = pd.read_csv(district_path)
+
+panel = pd.read_parquet(
+    panel_path,
+    columns=[
+        "market", "district", "commodity",
+        "observed", "eligible_for_forecasting"
+    ]
+)
+
+# AGMARKNET ID -> historical market name and canonical district
+aliases = {
+    145: ("Ahmednagar", "Ahmednagar"),
+    548: ("Chopada", "Jalgaon"),
+    550: ("Chandvad", "Nashik"),
+    577: ("Yeotmal", "Yavatmal"),
+    1363: ("Ambejaogai", "Beed"),
+    1366: ("Parali Vaijyanath", "Beed"),
+}
+
+# Canonicalize the known historical district-label inconsistency.
+panel["canonical_district"] = panel["district"].replace({
+    "Murum": "Dharashiv"
+})
+
+district_lookup = districts.set_index("district_id")["canonical_district"]
+
+# Prepare historical coverage statistics.
+stats = (
+    panel.groupby(["market", "canonical_district", "commodity"])
+    .agg(
+        panel_rows=("observed", "size"),
+        observed_days=("observed", "sum"),
+        eligible_rows=("eligible_for_forecasting", "sum")
+    )
+    .reset_index()
+)
+
+for market_id, (historical_market, expected_district) in aliases.items():
+    mask = cw["market_id"] == market_id
+
+    if mask.sum() != 1:
+        raise ValueError(f"Market ID {market_id}: expected one crosswalk row.")
+
+    row = cw.loc[mask].iloc[0]
+    district_id = int(row["district_id"])
+
+    district_name = district_lookup.get(district_id)
+
+    if pd.isna(district_name) or district_name != expected_district:
+        raise ValueError(
+            f"District mismatch for market {market_id}: "
+            f"crosswalk={district_name}, expected={expected_district}"
+        )
+
+    historical_match = panel[
+        (panel["market"] == historical_market)
+        & (panel["canonical_district"] == expected_district)
+    ]
+
+    if historical_match.empty:
+        raise ValueError(
+            f"No historical panel records found for "
+            f"{historical_market} / {expected_district}"
+        )
+
+    cw.loc[mask, "historical_market_name"] = historical_market
+    cw.loc[mask, "historical_district_original"] = " | ".join(
+        sorted(historical_match["district"].dropna().unique())
+    )
+    cw.loc[mask, "canonical_district"] = expected_district
+    cw.loc[mask, "mapping_status"] = "MANUAL_ALIAS_MATCH"
+    cw.loc[mask, "mapping_note"] = (
+        "Manual spelling/administrative-name alias; "
+        "historical market and district checked against panel."
+    )
+
+    print(
+        f"\nAGMARKNET {market_id}: {row['agmarknet_market_name']}"
+        f"\nHistorical: {historical_market} / {expected_district}"
+    )
+
+    coverage = (
+        stats[
+            (stats["market"] == historical_market)
+            & (stats["canonical_district"] == expected_district)
+        ]
+        .sort_values("commodity")
+    )
+
+    print(coverage.to_string(index=False))
+
+cw.to_csv(crosswalk_path, index=False)
+
+print("\nUPDATED MARKET CROSSWALK")
+print(cw["mapping_status"].value_counts().to_string())
+
+print("\nSaved:", crosswalk_path)
+print("No historical source data was modified.")
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+# Remaining candidates: AGMARKNET ID -> historical market, expected district
+candidates = {
+    1632: (None, "Washim"),
+    1959: (None, "Dharashiv"),
+    2162: ("Washim (Ansing)", "Washim"),
+    3973: ("Dondaicha (Sindhkheda)", "Dhule"),
+    3981: ("Shantilal Jain Agro", "Jalgaon"),
+    3997: ("Shekari Krushi Khajgi Bazar APMC", "Yavatmal"),
+    4002: ("Yashika Agro Marketing", "Jalgaon"),
+    4004: ("Maharaja Agresen Private Krushi Utappan Bazar Sama", "Buldhana"),
+    4010: ("BSK Krishi Bazar Private Ltd", "Buldhana"),
+    4011: ("Krushna Krishi Bazar", "Washim"),
+    4012: ("Jaykissan Krushi Uttpan Khajgi Bazar", "Buldhana"),
+    4018: ("Mahesh Krushi Utpanna Bazar, Digras", "Yavatmal"),
+    4025: ("Om Chaitanya Multistate Agro Purpose CoOp Society", "Ahmednagar"),
+    4038: ("Shivsiddha Govind Producer Company Limited Sanchal", "Nashik"),
+}
+
+cw = pd.read_csv("config/agmarknet_market_crosswalk.csv")
+panel = pd.read_parquet(
+    "data/processed/market_panel.parquet",
+    columns=[
+        "market", "district", "commodity",
+        "observed", "eligible_for_forecasting"
+    ]
+)
+
+panel["canonical_district"] = panel["district"].replace({
+    "Murum": "Dharashiv"
+})
+
+# One row per historical market-commodity series.
+stats = (
+    panel.groupby(["market", "canonical_district", "commodity"])
+    .agg(
+        panel_rows=("observed", "size"),
+        observed_days=("observed", "sum"),
+        series_eligible=("eligible_for_forecasting", "first"),
+        eligibility_values=("eligible_for_forecasting", "nunique")
+    )
+    .reset_index()
+)
+
+results = []
+
+for market_id, (candidate, expected_district) in candidates.items():
+    source = cw.loc[cw["market_id"] == market_id]
+
+    if len(source) != 1:
+        raise ValueError(f"Market ID {market_id}: crosswalk row count is {len(source)}")
+
+    source = source.iloc[0]
+
+    if candidate is None:
+        results.append({
+            "market_id": market_id,
+            "agmarknet_market": source["agmarknet_market_name"],
+            "candidate_historical_market": None,
+            "expected_district": expected_district,
+            "commodity": None,
+            "observed_days": None,
+            "series_eligible": None,
+            "review_result": "NO_CANDIDATE"
+        })
+        continue
+
+    found = stats[
+        (stats["market"] == candidate)
+        & (stats["canonical_district"] == expected_district)
+    ]
+
+    if found.empty:
+        results.append({
+            "market_id": market_id,
+            "agmarknet_market": source["agmarknet_market_name"],
+            "candidate_historical_market": candidate,
+            "expected_district": expected_district,
+            "commodity": None,
+            "observed_days": None,
+            "series_eligible": None,
+            "review_result": "HISTORICAL_MATCH_NOT_FOUND"
+        })
+        continue
+
+    for _, row in found.iterrows():
+        eligible = int(row["series_eligible"]) if pd.notna(row["series_eligible"]) else None
+
+        results.append({
+            "market_id": market_id,
+            "agmarknet_market": source["agmarknet_market_name"],
+            "candidate_historical_market": candidate,
+            "expected_district": expected_district,
+            "commodity": row["commodity"],
+            "observed_days": int(row["observed_days"]),
+            "series_eligible": eligible,
+            "review_result": (
+                "HISTORY_ELIGIBLE"
+                if eligible == 1
+                else "HISTORY_NOT_ELIGIBLE"
+            ),
+            "panel_rows": int(row["panel_rows"]),
+            "eligibility_values": int(row["eligibility_values"])
+        })
+
+review = pd.DataFrame(results)
+
+output = Path("config/agmarknet_alias_coverage_review.csv")
+review.to_csv(output, index=False)
+
+print("\nREMAINING ALIAS COVERAGE")
+print("========================")
+print(review.fillna("-").to_string(index=False))
+
+print("\nSUMMARY")
+print("=======")
+print(review["review_result"].value_counts(dropna=False).to_string())
+print("\nSaved:", output)
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+
+cw_path = Path("config/agmarknet_market_crosswalk.csv")
+review_path = Path("config/agmarknet_market_alias_review.csv")
+panel_path = Path("data/processed/market_panel.parquet")
+
+cw = pd.read_csv(cw_path)
+review = pd.read_csv(review_path)
+
+panel = pd.read_parquet(
+    panel_path,
+    columns=["market", "district", "commodity",
+             "observed", "eligible_for_forecasting"]
+)
+
+cw["market_id"] = pd.to_numeric(cw["market_id"]).astype(int)
+review["market_id"] = pd.to_numeric(review["market_id"]).astype(int)
+
+# Explicitly approved aliases: AGMARKNET ID -> historical market, district
+approved = {
+    2162: ("Washim (Ansing)", "Washim"),
+    4025: ("Om Chaitanya Multistate Agro Purpose CoOp Society", "Ahmednagar"),
+}
+
+panel["canonical_district"] = panel["district"].replace({
+    "Murum": "Dharashiv"
+})
+
+for market_id, (hist_market, district) in approved.items():
+    mask = cw["market_id"] == market_id
+    if mask.sum() != 1:
+        raise ValueError(f"Market ID {market_id}: expected one row.")
+
+    found = panel[
+        (panel["market"] == hist_market)
+        & (panel["canonical_district"] == district)
+    ]
+
+    if found.empty:
+        raise ValueError(f"Historical candidate not found: {hist_market}, {district}")
+
+    # Confirm historical candidate has only one canonical district.
+    if found["canonical_district"].nunique() != 1:
+        raise ValueError(f"Ambiguous district for {hist_market}")
+
+    cw.loc[mask, "historical_market_name"] = hist_market
+    cw.loc[mask, "historical_district_original"] = " | ".join(
+        sorted(found["district"].dropna().unique())
+    )
+    cw.loc[mask, "canonical_district"] = district
+    cw.loc[mask, "mapping_status"] = "MANUAL_ALIAS_MATCH"
+    cw.loc[mask, "mapping_note"] = (
+        "Approved manual alias after market-name, location and "
+        "historical-panel review. Commodity eligibility remains separate."
+    )
+
+    print(f"\nAPPROVED: {market_id} -> {hist_market} / {district}")
+    print(
+        found.groupby("commodity")
+        .agg(
+            observed_days=("observed", "sum"),
+            eligible=("eligible_for_forecasting", "first")
+        )
+        .to_string()
+    )
+
+    review.loc[review["market_id"] == market_id, "review_status"] = "APPROVED_ALIAS"
+    review.loc[review["market_id"] == market_id, "review_note"] = (
+        "Approved for historical market linkage; commodity eligibility "
+        "must still be checked separately."
+    )
+
+# Dondaicha: same town is not sufficient to merge separate market operators.
+review.loc[review["market_id"] == 3973, "review_status"] = "DO_NOT_MERGE"
+review.loc[review["market_id"] == 3973, "review_note"] = (
+    "Private operator differs from historical Dondaicha market; "
+    "same town does not establish same market identity."
+)
+
+cw.to_csv(cw_path, index=False)
+review.to_csv(review_path, index=False)
+
+print("\nMARKET CROSSWALK STATUS")
+print(cw["mapping_status"].value_counts().to_string())
+
+print("\nALIAS REVIEW STATUS")
+print(review["review_status"].value_counts().to_string())
+
+print("\nUNMATCHED MARKETS:", (cw["mapping_status"] == "NO_HISTORICAL_MATCH").sum())
+print("FILES UPDATED:")
+print(cw_path)
+print(review_path)
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Get-Content .\src\model_market_baseline.py
+
+"""Five-reporting-observation mandi-level baseline forecasting.
+
+Input:
+    data/processed/market_panel.parquet
+
+Outputs:
+    output/forecasts/market_backtest_predictions.csv
+    output/forecasts/market_forecasts.csv
+    output/metrics/market_series_metrics.csv
+    output/metrics/market_evaluation_summary.csv
+
+Evaluation:
+    - Eligible mandi-commodity series only
+    - First 80% of supervised observations used for training
+    - Every possible rolling origin in the final 20% evaluated
+    - Five future reporting observations per origin
+    - Model coefficients are fitted once on the initial training window
+      and held fixed during the backtest
+    - Missing reporting days are never filled
+"""
+
+import argparse
+import logging
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+from . import config
+
+log = logging.getLogger(__name__)
+
+KEYS = ["district", "market", "commodity"]
+DATE_COL = "arrival_date"
+PRICE_COL = "mandi_modal_price"
+
+FEATURES = [
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_30",
+]
+
+MODELS = [
+    "Naive",
+    "Lag-7 Reporting Benchmark",
+    "Linear Regression",
+]
+
+FORECAST_HORIZON = 5
+TEST_SIZE = 0.20
+MIN_OBSERVATIONS = 365
+
+
+def load_eligible_series(path):
+    """Load only observed prices from eligible mandi series."""
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Market panel not found: {path}. "
+            "Run python -m src.build_market_panel first."
+        )
+
+    columns = [
+        DATE_COL,
+        *KEYS,
+        PRICE_COL,
+        "observed",
+        "eligible_for_forecasting",
+    ]
+
+    df = pd.read_parquet(path, columns=columns)
+
+    df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors="coerce")
+
+    df = df[
+        (df["observed"] == 1)
+        & (df["eligible_for_forecasting"] == 1)
+    ].copy()
+
+    df[PRICE_COL] = pd.to_numeric(df[PRICE_COL], errors="coerce")
+
+    df = df.dropna(subset=[DATE_COL, *KEYS, PRICE_COL])
+    df = df[df[PRICE_COL] > 0]
+
+    df = df.sort_values([*KEYS, DATE_COL]).reset_index(drop=True)
+
+    if df.duplicated([DATE_COL, *KEYS]).any():
+        raise ValueError("Duplicate observed mandi-day records found.")
+
+    return df
+
+
+def make_training_frame(values):
+    """Create lag features using previous reporting observations."""
+
+    data = pd.DataFrame({"target": values})
+
+    data["lag_1"] = data["target"].shift(1)
+    data["lag_7"] = data["target"].shift(7)
+    data["lag_14"] = data["target"].shift(14)
+    data["lag_30"] = data["target"].shift(30)
+
+    previous = data["target"].shift(1)
+
+    data["rolling_mean_7"] = previous.rolling(7).mean()
+    data["rolling_mean_30"] = previous.rolling(30).mean()
+
+    return data.dropna()
+
+
+def make_next_features(history):
+    """Create one feature row from prices available before a forecast."""
+
+    if len(history) < 30:
+        raise ValueError("At least 30 historical observations are required.")
+
+    return pd.DataFrame([{
+        "lag_1": history[-1],
+        "lag_7": history[-7],
+        "lag_14": history[-14],
+        "lag_30": history[-30],
+        "rolling_mean_7": float(np.mean(history[-7:])),
+        "rolling_mean_30": float(np.mean(history[-30:])),
+    }], columns=FEATURES)
+
+
+def recursive_forecasts(history, linear_model, horizon=FORECAST_HORIZON):
+    """Forecast the next reporting observations recursively."""
+
+    naive_history = list(history)
+    seasonal_history = list(history)
+    linear_history = list(history)
+
+    predictions = {
+        "Naive": [],
+        "Lag-7 Reporting Benchmark": [],
+        "Linear Regression": [],
+    }
+
+    for _ in range(horizon):
+
+        # Naive: repeat the latest known price.
+        naive_value = float(naive_history[-1])
+        predictions["Naive"].append(naive_value)
+        naive_history.append(naive_value)
+
+        # Lag-7: use the seventh previous reporting observation.
+        seasonal_value = float(seasonal_history[-7])
+        predictions["Lag-7 Reporting Benchmark"].append(seasonal_value)
+        seasonal_history.append(seasonal_value)
+
+        # Linear regression: use recursively updated predicted history.
+        features = make_next_features(linear_history)
+        linear_value = float(linear_model.predict(features)[0])
+
+        # Prices cannot be negative. Preserve the raw model result separately
+        # only if a future reporting requirement calls for it.
+        linear_value = max(0.0, linear_value)
+
+        predictions["Linear Regression"].append(linear_value)
+        linear_history.append(linear_value)
+
+    return predictions
+
+
+def calculate_error_sums(actual, predicted):
+    """Return metric components for weighted summary calculations."""
+
+    actual = np.asarray(actual, dtype=float)
+    predicted = np.asarray(predicted, dtype=float)
+
+    errors = actual - predicted
+
+    return {
+        "n_predictions": len(actual),
+        "sum_absolute_error": float(np.abs(errors).sum()),
+        "sum_squared_error": float(np.square(errors).sum()),
+        "sum_absolute_percentage_error": float(
+            (np.abs(errors) / np.abs(actual)).sum() * 100
+        ),
+    }
+
+
+def metrics_from_sums(sums):
+    n = sums["n_predictions"]
+
+    return {
+        "n_predictions": n,
+        "MAE": sums["sum_absolute_error"] / n,
+        "RMSE": np.sqrt(sums["sum_squared_error"] / n),
+        "MAPE": sums["sum_absolute_percentage_error"] / n,
+    }
+
+
+def evaluate_one_series(group, min_observations=MIN_OBSERVATIONS):
+    """Backtest one mandi-commodity series at every possible origin."""
+
+    group = group.sort_values(DATE_COL).reset_index(drop=True)
+
+    values = group[PRICE_COL].to_numpy(dtype=float)
+    dates = pd.to_datetime(group[DATE_COL]).to_numpy()
+
+    if len(values) < min_observations:
+        return None, None, None
+
+    training_frame = make_training_frame(values)
+
+    if len(training_frame) < 100:
+        return None, None, None
+
+    split_index = int(len(training_frame) * (1 - TEST_SIZE))
+
+    if split_index < 1:
+        return None, None, None
+
+    # The first test target is the original observed-price position
+    # represented by the first row in the test part of training_frame.
+    first_test_position = int(training_frame.index[split_index])
+
+    # Need five actual future reporting observations for each origin.
+    if first_test_position + FORECAST_HORIZON > len(values):
+        return None, None, None
+
+    X_train = training_frame.iloc[:split_index][FEATURES]
+    y_train = training_frame.iloc[:split_index]["target"]
+
+    linear_model = LinearRegression()
+    linear_model.fit(X_train, y_train)
+
+    district = group["district"].iloc[0]
+    market = group["market"].iloc[0]
+    commodity = group["commodity"].iloc[0]
+
+    prediction_rows = []
+
+    # Step by one: evaluate every possible origin in the test period.
+    for origin_position in range(
+        first_test_position,
+        len(values) - FORECAST_HORIZON + 1,
+    ):
+
+        history = values[:origin_position]
+
+        forecasts = recursive_forecasts(
+            history,
+            linear_model,
+            FORECAST_HORIZON,
+        )
+
+        origin_date = pd.Timestamp(dates[origin_position - 1])
+
+        for model_name in MODELS:
+            for step in range(1, FORECAST_HORIZON + 1):
+
+                target_position = origin_position + step - 1
+                actual = float(values[target_position])
+                predicted = float(forecasts[model_name][step - 1])
+
+                prediction_rows.append({
+                    "district": district,
+                    "market": market,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "forecast_step": step,
+                    "origin_date": origin_date,
+                    "target_date": pd.Timestamp(dates[target_position]),
+                    "actual_price": actual,
+                    "predicted_price": predicted,
+                    "error": actual - predicted,
+                    "absolute_error": abs(actual - predicted),
+                    "absolute_percentage_error": (
+                        abs(actual - predicted) / abs(actual) * 100
+                    ),
+                })
+
+    if not prediction_rows:
+        return None, None, None
+
+    predictions = pd.DataFrame(prediction_rows)
+
+    # Calculate metrics separately for each model and forecast step.
+    series_metrics = []
+
+    for (model_name, step), part in predictions.groupby(
+        ["model", "forecast_step"]
+    ):
+        sums = calculate_error_sums(
+            part["actual_price"],
+            part["predicted_price"],
+        )
+
+        metric_values = metrics_from_sums(sums)
+
+        series_metrics.append({
+            "district": district,
+            "market": market,
+            "commodity": commodity,
+            "model": model_name,
+            "forecast_step": int(step),
+            **metric_values,
+            **sums,
+        })
+
+    # Final five-reporting-observation forecast.
+    final_forecasts = recursive_forecasts(
+        values,
+        linear_model,
+        FORECAST_HORIZON,
+    )
+
+    latest_date = pd.Timestamp(dates[-1])
+    forecast_rows = []
+
+    for model_name in MODELS:
+        for step in range(1, FORECAST_HORIZON + 1):
+            forecast_rows.append({
+                "district": district,
+                "market": market,
+                "commodity": commodity,
+                "model": model_name,
+                "forecast_origin_date": latest_date,
+                "forecast_step": step,
+                "forecast_price": final_forecasts[model_name][step - 1],
+                "price_unit": "INR_PER_QUINTAL",
+                "target_date": pd.NaT,
+            })
+
+    return (
+        predictions,
+        pd.DataFrame(series_metrics),
+        pd.DataFrame(forecast_rows),
+    )
+
+
+def build_summary(metrics):
+    """Aggregate prediction-level errors, not unweighted series averages."""
+
+    summary_rows = []
+
+    for (commodity, model, step), part in metrics.groupby(
+        ["commodity", "model", "forecast_step"]
+    ):
+        sums = {
+            "n_predictions": int(part["n_predictions"].sum()),
+            "sum_absolute_error": part["sum_absolute_error"].sum(),
+            "sum_squared_error": part["sum_squared_error"].sum(),
+            "sum_absolute_percentage_error": (
+                part["sum_absolute_percentage_error"].sum()
+            ),
+        }
+
+        summary_rows.append({
+            "commodity": commodity,
+            "model": model,
+            "forecast_step": int(step),
+            "n_series": int(
+                part[["district", "market"]].drop_duplicates().shape[0]
+            ),
+            **metrics_from_sums(sums),
+        })
+
+    return pd.DataFrame(summary_rows).sort_values(
+        ["commodity", "forecast_step", "RMSE"]
+    )
+
+
+def main(argv=None):
+
+    parser = argparse.ArgumentParser(description=__doc__)
+
+    parser.add_argument(
+        "--min-obs",
+        type=int,
+        default=config.MIN_OBS_DAYS,
+        help="Minimum observed price days required for eligibility.",
+    )
+
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s: %(message)s",
+    )
+
+    panel_path = config.PROC_DIR / "market_panel.parquet"
+
+    forecast_dir = config.OUTPUT_DIR / "forecasts"
+    metrics_dir = config.OUTPUT_DIR / "metrics"
+
+    forecast_dir.mkdir(parents=True, exist_ok=True)
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+
+    backtest_path = forecast_dir / "market_backtest_predictions.csv"
+    forecasts_path = forecast_dir / "market_forecasts.csv"
+    series_metrics_path = metrics_dir / "market_series_metrics.csv"
+    summary_path = metrics_dir / "market_evaluation_summary.csv"
+
+    log.info("Loading eligible mandi observations.")
+
+    df = load_eligible_series(panel_path)
+
+    groups = list(df.groupby(KEYS, sort=True, observed=True))
+
+    log.info("Eligible mandi-commodity series loaded: %s", len(groups))
+    log.info("Observed price rows: %s", f"{len(df):,}")
+
+    # Remove outputs from a previous run before appending.
+    for path in [
+        backtest_path,
+        forecasts_path,
+        series_metrics_path,
+        summary_path,
+    ]:
+        if path.exists():
+            path.unlink()
+
+    all_series_metrics = []
+    processed = 0
+    skipped = 0
+
+    for (district, market, commodity), group in groups:
+
+        log.info(
+            "Processing %s | %s | %s",
+            district,
+            market,
+            commodity,
+        )
+
+        predictions, metrics, forecasts = evaluate_one_series(
+            group,
+            min_observations=args.min_obs,
+        )
+
+        if predictions is None:
+            skipped += 1
+            continue
+
+        # Append one series at a time to limit memory use.
+        predictions.to_csv(
+            backtest_path,
+            mode="a",
+            header=not backtest_path.exists(),
+            index=False,
+        )
+
+        forecasts.to_csv(
+            forecasts_path,
+            mode="a",
+            header=not forecasts_path.exists(),
+            index=False,
+        )
+
+        all_series_metrics.append(metrics)
+        processed += 1
+
+    if not all_series_metrics:
+        raise RuntimeError("No eligible series could be evaluated.")
+
+    metrics_df = pd.concat(all_series_metrics, ignore_index=True)
+
+    summary_df = build_summary(metrics_df)
+
+    metrics_df.to_csv(series_metrics_path, index=False)
+    summary_df.to_csv(summary_path, index=False)
+
+    log.info("MARKET BASELINE MODELLING COMPLETE")
+    log.info("Series processed: %s", processed)
+    log.info("Series skipped: %s", skipped)
+    log.info("Backtest predictions: %s", backtest_path)
+    log.info("Final forecasts: %s", forecasts_path)
+    log.info("Series metrics: %s", series_metrics_path)
+    log.info("Evaluation summary: %s", summary_path)
+
+    print("\nOVERALL EVALUATION SUMMARY")
+    print(summary_df.round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) Get-Content .\src\model_baseline.py
+"""
+Multi-step district-level mandi price forecasting.
+
+Forecast horizon:
+    5 upcoming reporting observations.
+
+Forecasts:
+    1. Naive: repeats the latest reported price.
+    2. Lag-7 benchmark: uses the price from 7 reporting observations earlier.
+    3. Linear Regression: recursively predicts all 5 future observations.
+
+Evaluation:
+    Rolling-origin backtesting. At each origin, only prices available
+    up to that origin are used to generate the next 5 predictions.
+
+Run from the project root:
+    python -m src.model_baseline
+"""
+
+from pathlib import Path
+import logging
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.linear_model import LinearRegression
+
+from src import config
+
+
+# ---------------------------------------------------------
+# 1. SETTINGS
+# ---------------------------------------------------------
+
+FORECAST_HORIZON = 5
+MAX_LAG = 30
+LAG_7 = 7
+
+TEST_SIZE = float(getattr(config, "TEST_SIZE", 0.20))
+MIN_OBSERVATIONS = int(getattr(config, "MIN_OBS_DAYS", 365))
+
+# Minimum history required before fitting the model.
+# This is separate from MIN_OBSERVATIONS, which determines
+# whether a district-commodity series is eligible.
+MIN_MODEL_TRAIN_OBS = max(120, MAX_LAG + 1)
+
+TARGET_COLUMN = getattr(
+    config,
+    "TARGET_COLUMN",
+    "district_modal_price"
+)
+
+PANEL_PATH = Path(config.DISTRICT_PANEL)
+
+OUTPUT_DIR = Path(getattr(config, "OUTPUT_DIR", "output"))
+
+FORECAST_DIR = Path(
+    getattr(config, "FORECAST_DIR", OUTPUT_DIR / "forecasts")
+)
+
+METRICS_DIR = Path(
+    getattr(config, "METRICS_DIR", OUTPUT_DIR / "metrics")
+)
+
+PLOT_DIR = Path(
+    getattr(config, "PLOT_DIR", OUTPUT_DIR / "plots")
+)
+
+FORECAST_DIR.mkdir(parents=True, exist_ok=True)
+METRICS_DIR.mkdir(parents=True, exist_ok=True)
+PLOT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ---------------------------------------------------------
+# 2. LOGGING
+# ---------------------------------------------------------
+
+logging.basicConfig(
+    level=getattr(logging, getattr(config, "LOG_LEVEL", "INFO")),
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------
+# 3. LOAD AND VALIDATE DATA
+# ---------------------------------------------------------
+
+def load_data():
+    """Load the district-level daily panel and retain reported prices."""
+
+    if not PANEL_PATH.exists():
+        raise FileNotFoundError(
+            f"District panel not found: {PANEL_PATH}\n"
+            "Run the data pipeline first:\n"
+            "python -m src.run_pipeline"
+        )
+
+    df = pd.read_csv(PANEL_PATH)
+
+    required_columns = {
+        "arrival_date",
+        "district",
+        "commodity",
+        "observed",
+        TARGET_COLUMN
+    }
+
+    missing = required_columns - set(df.columns)
+
+    if missing:
+        raise ValueError(
+            f"Missing required columns in district panel: {sorted(missing)}"
+        )
+
+    df["arrival_date"] = pd.to_datetime(
+        df["arrival_date"],
+        errors="coerce"
+    )
+
+    df["district"] = (
+        df["district"].astype("string").str.strip()
+    )
+
+    df["commodity"] = (
+        df["commodity"].astype("string").str.strip().str.upper()
+    )
+
+    df["observed"] = pd.to_numeric(
+        df["observed"],
+        errors="coerce"
+    ).fillna(0).astype(int)
+
+    df[TARGET_COLUMN] = pd.to_numeric(
+        df[TARGET_COLUMN],
+        errors="coerce"
+    )
+
+    df = df.dropna(
+        subset=["arrival_date", "district", "commodity"]
+    )
+
+    # Only actual reporting observations are used.
+    df = df[
+        (df["observed"] == 1)
+        & (df[TARGET_COLUMN].notna())
+        & (df[TARGET_COLUMN] > 0)
+    ].copy()
+
+    if df.empty:
+        raise ValueError("No valid observed price records found.")
+
+    duplicate_mask = df.duplicated(
+        ["district", "commodity", "arrival_date"],
+        keep=False
+    )
+
+    if duplicate_mask.any():
+        raise ValueError(
+            "Duplicate district-commodity-date records found. "
+            "Check the district panel before modelling."
+        )
+
+    df = df.sort_values(
+        ["commodity", "district", "arrival_date"]
+    ).reset_index(drop=True)
+
+    logger.info("Loaded %s observed district-day records.", len(df))
+
+    return df
+
+
+# ---------------------------------------------------------
+# 4. FEATURE ENGINEERING
+# ---------------------------------------------------------
+
+FEATURE_NAMES = [
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_30"
+]
+
+
+def create_feature_vector(history):
+    """
+    Create features from previously reported prices only.
+
+    history is an ordered list of observed prices and, during
+    recursive forecasting, previously predicted prices.
+    """
+
+    if len(history) < MAX_LAG:
+        raise ValueError(
+            f"At least {MAX_LAG} previous observations are required."
+        )
+
+    values = np.asarray(history, dtype=float)
+
+    features = [
+        values[-1],
+        values[-7],
+        values[-14],
+        values[-30],
+        np.mean(values[-7:]),
+        np.mean(values[-30:])
+    ]
+
+    return np.asarray(features, dtype=float)
+
+
+def create_training_data(prices):
+    """
+    Convert a historical price series into supervised learning data.
+
+    Each target price is predicted using only prices reported before it.
+    """
+
+    values = np.asarray(prices, dtype=float)
+
+    X = []
+    y = []
+
+    for i in range(MAX_LAG, len(values)):
+        history = values[:i]
+
+        X.append(create_feature_vector(history))
+        y.append(values[i])
+
+    if not X:
+        return np.empty((0, len(FEATURE_NAMES))), np.array([])
+
+    return np.asarray(X), np.asarray(y)
+
+
+# ---------------------------------------------------------
+# 5. MODEL TRAINING
+# ---------------------------------------------------------
+
+def train_linear_model(prices):
+    """Train Linear Regression using only the supplied history."""
+
+    if len(prices) < MIN_MODEL_TRAIN_OBS:
+        return None
+
+    X, y = create_training_data(prices)
+
+    if len(y) < 50:
+        return None
+
+    model = LinearRegression()
+    model.fit(X, y)
+
+    return model
+
+
+# ---------------------------------------------------------
+# 6. RECURSIVE FORECASTING
+# ---------------------------------------------------------
+
+def forecast_naive(history, horizon=FORECAST_HORIZON):
+    """Repeat the latest known price for every future observation."""
+
+    last_price = float(history[-1])
+
+    return [last_price] * horizon
+
+
+def forecast_lag7(history, horizon=FORECAST_HORIZON):
+    """
+    Lag-7 reporting-observation benchmark.
+
+    This is NOT necessarily a weekly seasonal forecast.
+    It refers to the seventh previous reporting observation.
+    """
+
+    future_history = list(history)
+    predictions = []
+
+    for _ in range(horizon):
+
+        prediction = float(future_history[-LAG_7])
+
+        prediction = max(0.0, prediction)
+
+        predictions.append(prediction)
+        future_history.append(prediction)
+
+    return predictions
+
+
+def forecast_linear(model, history, horizon=FORECAST_HORIZON):
+    """
+    Generate recursive multi-step Linear Regression forecasts.
+
+    After predicting the first future observation, that prediction
+    is added to history and used to predict the next observation.
+    """
+
+    future_history = list(history)
+    predictions = []
+
+    for _ in range(horizon):
+
+        X_future = create_feature_vector(
+            future_history
+        ).reshape(1, -1)
+
+        prediction = float(model.predict(X_future)[0])
+
+        # Prices cannot be negative.
+        prediction = max(0.0, prediction)
+
+        predictions.append(prediction)
+
+        # Use the prediction, not an unknown future actual price.
+        future_history.append(prediction)
+
+    return predictions
+
+
+# ---------------------------------------------------------
+# 7. BACKTESTING
+# ---------------------------------------------------------
+
+def evaluate_series(district, commodity, dates, prices):
+    """
+    Rolling-origin evaluation for one district-commodity series.
+
+    At each origin:
+        - Train using observations available up to the origin.
+        - Predict the next 5 reporting observations.
+        - Compare predictions with the actual next 5 observations.
+
+    Origins are spaced 5 observations apart, avoiding overlapping
+    evaluation windows.
+    """
+
+    n = len(prices)
+
+    if n < MIN_OBSERVATIONS:
+        return []
+
+    split_index = max(
+        int(n * (1 - TEST_SIZE)),
+        MIN_MODEL_TRAIN_OBS
+    )
+
+    if split_index + FORECAST_HORIZON > n:
+        logger.warning(
+            "Insufficient test observations for %s - %s.",
+            district,
+            commodity
+        )
+        return []
+
+    origins = range(
+        split_index,
+        n - FORECAST_HORIZON + 1,
+        FORECAST_HORIZON
+    )
+
+    results = []
+
+    for origin in origins:
+
+        history = list(prices[:origin + 1])
+
+        actual_values = prices[
+            origin + 1: origin + FORECAST_HORIZON + 1
+        ]
+
+        actual_dates = dates.iloc[
+            origin + 1: origin + FORECAST_HORIZON + 1
+        ]
+
+        if len(actual_values) != FORECAST_HORIZON:
+            continue
+
+        # Train only on information available at this origin.
+        model = train_linear_model(history)
+
+        predictions_by_model = {
+            "Naive": forecast_naive(history),
+            "Lag-7 Reporting Benchmark": forecast_lag7(history)
+        }
+
+        if model is not None:
+            predictions_by_model["Linear Regression"] = (
+                forecast_linear(model, history)
+            )
+
+        origin_date = dates.iloc[origin]
+
+        for model_name, predictions in predictions_by_model.items():
+
+            for step in range(FORECAST_HORIZON):
+
+                results.append({
+                    "district": district,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "forecast_origin_date": origin_date,
+                    "actual_arrival_date": actual_dates.iloc[step],
+                    "forecast_step": step + 1,
+                    "actual_price": float(actual_values[step]),
+                    "predicted_price": float(predictions[step])
+                })
+
+    return results
+
+
+# ---------------------------------------------------------
+# 8. METRICS
+# ---------------------------------------------------------
+
+def calculate_metrics(actual, predicted):
+    """Calculate MAE, RMSE and MAPE."""
+
+    actual = np.asarray(actual, dtype=float)
+    predicted = np.asarray(predicted, dtype=float)
+
+    errors = actual - predicted
+
+    mae = np.mean(np.abs(errors))
+    rmse = np.sqrt(np.mean(errors ** 2))
+
+    nonzero_mask = actual != 0
+
+    if nonzero_mask.any():
+        mape = np.mean(
+            np.abs(
+                errors[nonzero_mask] / actual[nonzero_mask]
+            )
+        ) * 100
+    else:
+        mape = np.nan
+
+    return {
+        "MAE": mae,
+        "RMSE": rmse,
+        "MAPE": mape,
+        "n_predictions": len(actual)
+    }
+
+
+def build_metrics(backtest_df):
+    """Calculate metrics separately for every forecast step."""
+
+    if backtest_df.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    metric_rows = []
+
+    group_columns = [
+        "district",
+        "commodity",
+        "model",
+        "forecast_step"
+    ]
+
+    for keys, group in backtest_df.groupby(group_columns):
+
+        district, commodity, model_name, step = keys
+
+        metrics = calculate_metrics(
+            group["actual_price"],
+            group["predicted_price"]
+        )
+
+        metric_rows.append({
+            "district": district,
+            "commodity": commodity,
+            "model": model_name,
+            "forecast_step": step,
+            **metrics
+        })
+
+    district_metrics = pd.DataFrame(metric_rows)
+
+    # Pooled metrics across all districts for each commodity,
+    # model and forecast step.
+    summary_rows = []
+
+    for keys, group in backtest_df.groupby(
+        ["commodity", "model", "forecast_step"]
+    ):
+
+        commodity, model_name, step = keys
+
+        metrics = calculate_metrics(
+            group["actual_price"],
+            group["predicted_price"]
+        )
+
+        summary_rows.append({
+            "commodity": commodity,
+            "model": model_name,
+            "forecast_step": step,
+            "n_districts": group["district"].nunique(),
+            "n_origins": group[
+                "forecast_origin_date"
+            ].nunique(),
+            **metrics
+        })
+
+    summary_metrics = pd.DataFrame(summary_rows)
+
+    return district_metrics, summary_metrics
+
+
+# ---------------------------------------------------------
+# 9. FINAL FORECASTS
+# ---------------------------------------------------------
+
+def generate_final_forecasts(df):
+    """
+    Fit each eligible district-commodity series on all available
+    observations and forecast its next five reporting observations.
+    """
+
+    forecast_rows = []
+
+    for (district, commodity), group in df.groupby(
+        ["district", "commodity"]
+    ):
+
+        group = group.sort_values("arrival_date")
+
+        dates = group["arrival_date"].reset_index(drop=True)
+        prices = group[TARGET_COLUMN].to_numpy(dtype=float)
+
+        if len(prices) < MIN_OBSERVATIONS:
+            continue
+
+        if len(prices) < MIN_MODEL_TRAIN_OBS:
+            continue
+
+        model = train_linear_model(prices)
+
+        if model is None:
+            continue
+
+        origin_date = dates.iloc[-1]
+
+        forecasts = {
+            "Naive": forecast_naive(prices),
+            "Lag-7 Reporting Benchmark": forecast_lag7(prices),
+            "Linear Regression": forecast_linear(model, prices)
+        }
+
+        for model_name, predictions in forecasts.items():
+
+            for step, prediction in enumerate(predictions, start=1):
+
+                forecast_rows.append({
+                    "district": district,
+                    "commodity": commodity,
+                    "model": model_name,
+                    "forecast_origin_date": origin_date,
+                    "forecast_step": step,
+                    "forecast_description": (
+                        f"Next reporting observation {step}"
+                    ),
+                    "predicted_price": prediction,
+                    "price_unit": getattr(
+                        config,
+                        "PRICE_UNIT",
+                        "INR_PER_QUINTAL"
+                    )
+                })
+
+    return pd.DataFrame(forecast_rows)
+
+
+# ---------------------------------------------------------
+# 10. PLOT
+# ---------------------------------------------------------
+
+def create_evaluation_plot(summary_metrics):
+    """Plot pooled MAE by model and forecast step."""
+
+    if summary_metrics.empty:
+        logger.warning("No evaluation metrics available for plotting.")
+        return
+
+    for commodity in summary_metrics["commodity"].unique():
+
+        data = summary_metrics[
+            summary_metrics["commodity"] == commodity
+        ]
+
+        pivot = data.pivot(
+            index="forecast_step",
+            columns="model",
+            values="MAE"
+        )
+
+        ax = pivot.plot(
+            kind="line",
+            marker="o",
+            figsize=(10, 6)
+        )
+
+        ax.set_title(
+            f"{commodity}: MAE by Forecast Step"
+        )
+        ax.set_xlabel("Upcoming Reporting Observation")
+        ax.set_ylabel("MAE (â‚¹ per quintal)")
+        ax.set_xticks(range(1, FORECAST_HORIZON + 1))
+        ax.grid(True, alpha=0.3)
+
+        plt.tight_layout()
+
+        plot_path = (
+            PLOT_DIR /
+            f"{commodity.lower()}_multi_step_mae.png"
+        )
+
+        plt.savefig(plot_path, dpi=150)
+        plt.close()
+
+        logger.info("Saved plot: %s", plot_path)
+
+
+# ---------------------------------------------------------
+# 11. MAIN PIPELINE
+# ---------------------------------------------------------
+
+def main():
+
+    logger.info("=" * 60)
+    logger.info("MULTI-STEP PRICE FORECASTING")
+    logger.info("Forecast horizon: %s reporting observations",
+                FORECAST_HORIZON)
+    logger.info("=" * 60)
+
+    df = load_data()
+
+    backtest_rows = []
+
+    eligible_series = 0
+
+    for (district, commodity), group in df.groupby(
+        ["district", "commodity"]
+    ):
+
+        group = group.sort_values("arrival_date")
+
+        dates = group["arrival_date"].reset_index(drop=True)
+        prices = group[TARGET_COLUMN].to_numpy(dtype=float)
+
+        if len(prices) < MIN_OBSERVATIONS:
+            continue
+
+        eligible_series += 1
+
+        logger.info(
+            "Backtesting %s - %s (%s observations)",
+            district,
+            commodity,
+            len(prices)
+        )
+
+        rows = evaluate_series(
+            district,
+            commodity,
+            dates,
+            prices
+        )
+
+        backtest_rows.extend(rows)
+
+    logger.info(
+        "Eligible district-commodity series: %s",
+        eligible_series
+    )
+
+    # Save detailed backtest predictions.
+    backtest_df = pd.DataFrame(backtest_rows)
+
+    backtest_path = (
+        FORECAST_DIR / "backtest_predictions.csv"
+    )
+
+    backtest_df.to_csv(backtest_path, index=False)
+
+    logger.info("Saved backtest predictions: %s", backtest_path)
+
+    # Calculate and save evaluation metrics.
+    district_metrics, summary_metrics = build_metrics(
+        backtest_df
+    )
+
+    district_metrics_path = (
+        METRICS_DIR / "multi_step_district_metrics.csv"
+    )
+
+    summary_metrics_path = (
+        METRICS_DIR / "multi_step_evaluation_summary.csv"
+    )
+
+    district_metrics.to_csv(
+        district_metrics_path,
+        index=False
+    )
+
+    summary_metrics.to_csv(
+        summary_metrics_path,
+        index=False
+    )
+
+    # Generate forecasts from the latest available observation.
+    final_forecasts = generate_final_forecasts(df)
+
+    forecast_path = (
+        FORECAST_DIR / "multi_step_forecasts.csv"
+    )
+
+    final_forecasts.to_csv(
+        forecast_path,
+        index=False
+    )
+
+    # Plot evaluation results.
+    create_evaluation_plot(summary_metrics)
+
+    logger.info("=" * 60)
+    logger.info("FORECASTING COMPLETED")
+    logger.info("Backtest predictions: %s", len(backtest_df))
+    logger.info("Final forecast rows: %s", len(final_forecasts))
+    logger.info("=" * 60)
+
+    print("\nForecasting completed.")
+    print(f"Eligible series: {eligible_series}")
+    print(f"Backtest predictions: {len(backtest_df)}")
+    print(f"Final forecast rows: {len(final_forecasts)}")
+
+    print("\nFiles created:")
+    print(f"1. {backtest_path}")
+    print(f"2. {district_metrics_path}")
+    print(f"3. {summary_metrics_path}")
+    print(f"4. {forecast_path}")
+
+
+if __name__ == "__main__":
+    main()
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) @'
+import pandas as pd
+from pathlib import Path
+from src import config
+
+files = [
+    Path("data/intermediate/agmarknet_live/live_market_daily.csv"),
+    Path("data/intermediate/agmarknet_live/live_district_daily.csv"),
+    Path("config/agmarknet_market_crosswalk.csv"),
+    Path("config/agmarknet_district_crosswalk.csv"),
+]
+
+print("DISTRICT PANEL:", config.DISTRICT_PANEL)
+print("DISTRICT PANEL EXISTS:", Path(config.DISTRICT_PANEL).exists())
+
+for path in files:
+    print(f"\n{'=' * 65}\n{path}")
+    if not path.exists():
+        print("MISSING")
+        continue
+
+    df = pd.read_csv(path, nrows=3)
+    print("COLUMNS:", df.columns.tolist())
+    print(df.to_string(index=False))
+'@ | python -
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) python -m src.forecast_live
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) python -m src.forecast_live
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B
+(venv) \\\\
+\\\\ : The term '\\\\' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ \\\\
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (\\\\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+\\\\ : The term '\\\\' is not recognized as the name of a cmdlet, function, script file, or
+operable program. Check the spelling of the name, or if a path was included, verify that the path
+is correct and try again.
+At line:1 char:1
++ \\\\
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (\\\\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cOneDrive\x5cDesktop\x5cmaha_price_forecast\x5cmaha_price_forecastPS C:\Users\DELL\OneDrive\Desktop\maha_price_forecast\maha_price_forecast> ]633;B

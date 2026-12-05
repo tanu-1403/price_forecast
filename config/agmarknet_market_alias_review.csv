@@ -1,0 +1,21 @@
+market_id,agmarknet_market_name,district_id,candidate_historical_market,candidate_historical_district,similarity_score,review_status,review_note
+145,APMC Ahilyanagar,338.0,Ahmednagar,Ahmednagar,0.67,REVIEW_REQUIRED,Possible spelling/name alias; verify.
+548,APMC Chopda,353.0,Chopada,Jalgaon,0.92,REVIEW_REQUIRED,Likely spelling alias; verify.
+550,APMC Chandwad,361.0,Chandvad,Nashik,0.88,REVIEW_REQUIRED,Likely spelling alias; verify.
+577,APMC Yavatmal,374.0,Yeotmal,Yavatmal,0.67,REVIEW_REQUIRED,Possible historical spelling alias; verify.
+1363,APMC Ambejogai,342.0,Ambejaogai,Beed,0.95,REVIEW_REQUIRED,Likely spelling alias; verify.
+1366,APMC Parli Vaijnath,342.0,Parali Vaijyanath,Beed,0.9,REVIEW_REQUIRED,Likely spelling alias; verify.
+1632,Agriculture Produce Market Committee Washim,372.0,,,,REVIEW_REQUIRED,No reliable historical candidate identified.
+1959,APMC Bhoom,347.0,,,,REVIEW_REQUIRED,No reliable historical candidate identified.
+2162,AGRICALTUR PRODUCE MARKET COMMITEE SUB YARD ANSING,372.0,Washim (Ansing),Washim,0.36,APPROVED_ALIAS,Approved for historical market linkage; commodity eligibility must still be checked separately.
+3973,"Keshranand Cottex Pvt Agro, Dondicha, Dist Dhule",348.0,Dondaicha (Sindhkheda),Dhule,0.39,DO_NOT_MERGE,Private operator differs from historical Dondaicha market; same town does not establish same market identity.
+3981,"Shantilal Jain Agro Produce Market Pvt Ltd, Bodwad, Dist Jalgaon",353.0,Shantilal Jain Agro,Jalgaon,0.51,REVIEW_REQUIRED,Possible private-market alias; verify.
+3997,"Shekari Krushi Khajgi Bazar, Arni, Dist Yavatmal",374.0,Shekari Krushi Khajgi Bazar APMC,Yavatmal,0.74,REVIEW_REQUIRED,Possible same private market; verify.
+4002,"Yashika Agro Marketing, Tal Bhusawal, Jalgaon",353.0,Yashika Agro Marketing,Jalgaon,0.68,REVIEW_REQUIRED,Possible same private market; verify.
+4004,"Maharaja Agresen Pvt Krushi Utappan Bazar Samati, Dist Buldhana",344.0,Maharaja Agresen Private Krushi Utappan Bazar Sama,Buldhana,0.82,REVIEW_REQUIRED,Possible same private market; verify.
+4010,"Bsk Krishi Bazar Private Limited, Mehkar, Dist Buldhana",344.0,BSK Krishi Bazar Private Ltd,Buldhana,0.69,REVIEW_REQUIRED,Possible same private market; verify.
+4011,"Krushna Krishi Bazar, Washim",372.0,Krushna Krishi Bazar,Washim,0.85,REVIEW_REQUIRED,Likely same private market; verify.
+4012,"Jaykissan Krushi Uttpan Khajgi Bazar, Khamgaon, Dist Buldhana",344.0,Jaykissan Krushi Uttpan Khajgi Bazar,Buldhana,0.76,REVIEW_REQUIRED,Possible same private market; verify.
+4018,"Mahesh Krushi Utpanna Bazar, Digras, Dist Yeotmal",374.0,"Mahesh Krushi Utpanna Bazar, Digras",Yavatmal,0.84,REVIEW_REQUIRED,Likely same private market; verify.
+4025,"Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar",338.0,Om Chaitanya Multistate Agro Purpose CoOp Society,Ahmednagar,0.8,APPROVED_ALIAS,Approved for historical market linkage; commodity eligibility must still be checked separately.
+4038,Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati-Abhona-Kalwan,361.0,Shivsiddha Govind Producer Company Limited Sanchal,Nashik,0.63,REVIEW_REQUIRED,Possible same private market; verify.

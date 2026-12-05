@@ -1,0 +1,36 @@
+district_id,canonical_district,mapping_status,mapping_note
+338,Ahmednagar,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+339,Akola,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+340,Amravati,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+342,Beed,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+343,Bhandara,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+344,Buldhana,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+345,Chandrapur,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+346,Chhatrapati Sambhajinagar,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+347,Dharashiv,RESOLVED_MANUAL,Historical Murum district label is canonicalized to Dharashiv.
+348,Dhule,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+349,Gadchiroli,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+350,Gondia,PROVISIONAL_VERIFY,Provisional geographic mapping; official district label still needs verification.
+351,Hingoli,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+352,Jalna,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+353,Jalgaon,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+354,Kolhapur,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+355,Latur,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+356,Mumbai,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+358,Nagpur,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+359,Nanded,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+360,Nandurbar,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+361,Nashik,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+363,Parbhani,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+364,Pune,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+365,Raigad,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+366,Ratnagiri,PROVISIONAL_VERIFY,Provisional geographic mapping; official district label still needs verification.
+367,Sangli,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+368,Satara,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+369,Solapur,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+370,Sindhudurg,PROVISIONAL_VERIFY,Provisional geographic mapping; official district label still needs verification.
+371,Thane,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+372,Washim,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+373,Wardha,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+374,Yavatmal,MATCHED_FROM_MARKET_CROSSWALK,Derived from exact market-name matches.
+746,Thane,RESOLVED_MANUAL,Previously matched to historical Thane markets.
