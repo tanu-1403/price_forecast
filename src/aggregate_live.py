@@ -204,9 +204,10 @@ def main():
     market_daily.to_csv(MARKET_OUTPUT, index=False)
 
     # Equal-weight mandi aggregation:
-    # each mandi contributes exactly one mandi median per day.
+    # each reporting mandi contributes its mandi mean price.
+    # This matches the historical district target definition.
     district_input = market_daily.dropna(
-        subset=["district_id", "mandi_median_price"]
+        subset=["district_id", "mandi_mean_price"]
     ).copy()
 
     district_daily = district_input.groupby(
@@ -214,10 +215,10 @@ def main():
         as_index=False
     ).agg(
         reporting_markets=("market_id", "nunique"),
-        district_mean_price=("mandi_median_price", "mean"),
-        district_median_price=("mandi_median_price", "median"),
-        lowest_mandi_price=("mandi_median_price", "min"),
-        highest_mandi_price=("mandi_median_price", "max"),
+        district_mean_price=("mandi_mean_price", "mean"),
+        district_median_price=("mandi_mean_price", "median"),
+        lowest_mandi_price=("mandi_mean_price", "min"),
+        highest_mandi_price=("mandi_mean_price", "max"),
         latest_retrieval=("latest_retrieval", "max")
     )
 
