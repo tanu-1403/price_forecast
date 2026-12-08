@@ -1,3 +1,0 @@
-level,forecast_rows,series_forecasted,models_emitted,run_timestamp,forecast_horizon,horizon_unit
-MARKET,95,19,1,2026-12-04 16:01:41.392108+05:30,5,REPORTING_OBSERVATIONS
-DISTRICT,280,46,2,2026-12-04 16:01:41.392108+05:30,5,REPORTING_OBSERVATIONS

@@ -9,5 +9,8 @@ data/raw/*
 data/intermediate/*
 data/processed/*
 data/external/*
+data.zip
+data/
+output/
 logs/*
 !**/.gitkeep
