@@ -2,8 +2,6 @@
 
 > **Purpose:** collect historical and recent Maharashtra mandi prices for Wheat and Maize, prepare market- and district-level time series, evaluate forecasting models, generate five upcoming reporting-observation forecasts, and publish Excel reports and an interactive map.
 
-This README is written from the supplied `src (2).zip` source snapshot. It documents what the code in that snapshot supports. Where the archive does not contain required project assets (for example, data files, configuration crosswalks, or an environment lock file), that is stated explicitly rather than guessed.
-
 ---
 
 ## 1. What the system does
@@ -31,8 +29,6 @@ The repository contains more than one modelling/evaluation path:
 - `select_integrated_models.py` performs a separate validation-based choice between Linear Regression and Naive for each series and saves selection artifacts.
 - `evaluate_integrated_final_test.py` produces a chronological final-test comparison of Linear Regression, Naive, Seasonal Naive 7, and the selected-model prediction.
 
-Do not assume these scripts all write to or consume the same model registry. Their output folders differ, as described below.
-
 ---
 
 ## 2. Technology stack
@@ -50,16 +46,11 @@ The supplied source imports or uses the following packages:
 - openpyxl
 - Folium
 
-The live collector uses Python's standard-library HTTP and URL modules.
-
-The ZIP snapshot does not include a `requirements.txt`, `pyproject.toml`, or environment lock file. The following is a practical starting installation list, not a verified pinned environment:
 
 ```powershell
 python -m pip install --upgrade pip
 python -m pip install pandas numpy scikit-learn duckdb huggingface_hub pyarrow joblib openpyxl folium
 ```
-
-If the project has a separately maintained requirements file in the full project folder, use that file as the authoritative dependency list.
 
 ---
 
@@ -114,8 +105,6 @@ maha_price_forecast/
 └── README.md
 ```
 
-The exact set of files in each folder depends on which pipeline stages have already been run. The source creates several directories automatically, but it does not create every required source dataset or crosswalk for you.
-
 ---
 
 ## 4. Configuration
@@ -141,8 +130,6 @@ The integrated model scripts also define their own settings, including:
 - 30-observation maximum lag.
 - Minimum history thresholds.
 - Validation and test-origin limits.
-
-**Do not change one configuration file and assume every module inherits it.** Some integrated scripts define constants directly in their own source.
 
 ---
 
@@ -186,8 +173,6 @@ Check the Python version and imports:
 python --version
 python -c "import pandas, numpy, sklearn, duckdb, huggingface_hub, pyarrow, joblib, openpyxl, folium; print('Environment OK')"
 ```
-
-Always run project modules from the project root using `python -m src.module_name`. This ensures relative imports such as `from . import config` work correctly.
 
 ---
 
@@ -237,8 +222,6 @@ To use an existing raw-data directory:
 ```powershell
 python -m src.run_pipeline --raw-dir "D:\path\to\existing\raw"
 ```
-
-Only use the selected stages when their required upstream files already exist. For example, `clean` requires the extracted filtered Parquet file.
 
 ### 6.3 Historical pipeline outputs
 
@@ -496,8 +479,6 @@ output/integrated_final_test/
 Lower values are generally better for all three metrics.
 
 The test output also includes series-level win-rate comparisons against the Naive baseline.
-
-Do not describe MAPE as “accuracy” or claim a fixed accuracy percentage. Report the actual MAE, RMSE, and MAPE values, together with the evaluation sample and test design.
 
 ---
 
@@ -795,86 +776,5 @@ Confirm that the handover folder includes:
 - Coordinate review files required by the map.
 - This README.
 
-**The source ZIP used to prepare this README contained the `src` code snapshot only.** It did not independently verify every data file, configuration crosswalk, credential, generated output, or package version in the full working project. Before treating this as a production handover, verify those assets in the complete project directory.
-
-
 ---
 
-## 21. Experimental ML candidate comparison (updated evaluator)
-
-A revised version of `src/evaluate_integrated_final_test.py` is supplied separately as `evaluate_integrated_final_test_ML_candidates.py`. Copy this file over the existing project file:
-
-```text
-src/evaluate_integrated_final_test.py
-```
-
-The revised evaluator preserves the existing final-test outputs and adds a separate matched-sample experiment for:
-
-- Linear Regression
-- Naive
-- Seasonal Naive 7
-- Validation-selected model
-- Random Forest
-- Extra Trees
-- HistGradientBoosting
-
-### First run: small smoke test
-
-From the project root, after replacing the evaluator:
-
-```powershell
-python -m src.evaluate_integrated_final_test --skip-existing-final-test --ml-max-series 20 --ml-max-origins 2
-```
-
-This skips regenerating the existing full final-test reports and limits the ML candidate experiment to the first 20 eligible series per level. Use this run to confirm that all candidate models fit and that the output files are created. It is a code/runtime check, not a representative final performance result.
-
-### Full candidate experiment
-
-After the smoke test completes successfully:
-
-```powershell
-python -m src.evaluate_integrated_final_test --ml-max-origins 2
-```
-
-This evaluates all eligible series. The additional candidate experiment uses two deterministic chronological origins per series by default to keep the tree models practical on a laptop. All models are evaluated on the same retained series, origins, actual dates, and five forecast steps. An origin is excluded for every model if any model fails to produce a complete five-step forecast.
-
-Optional controls:
-
-```powershell
-python -m src.evaluate_integrated_final_test --help
-```
-
-- `--ml-max-series N`: smoke-test limit, applied separately to each level.
-- `--ml-max-origins N`: number of selected chronological test origins per series.
-- `--skip-ml-candidates`: run only the original final-test evaluation.
-- `--skip-existing-final-test`: run only the ML candidate experiment and leave the existing final-test files untouched.
-
-### Candidate settings
-
-The initial settings are fixed in the evaluator and are not tuned against the final test:
-
-| Candidate | Initial settings |
-|---|---|
-| Random Forest | 25 trees, max depth 8, minimum leaf size 5 |
-| Extra Trees | 25 trees, max depth 8, minimum leaf size 5 |
-| HistGradientBoosting | 80 iterations, 15 max leaf nodes, L2 regularisation 1.0 |
-
-All candidates use the same nine lag/rolling-mean features as the Linear Regression model and generate forecasts recursively for five reporting observations.
-
-### New outputs
-
-The additional experiment writes to:
-
-```text
-output/integrated_final_test/ml_candidate_comparison/
-    ml_candidate_predictions.csv
-    ml_candidate_summary.csv
-    ml_candidate_series_metrics.csv
-    ml_candidate_win_rates.csv
-    ml_candidate_step_summary.csv
-    ml_candidate_metadata.json
-```
-
-Use `ml_candidate_summary.csv` for the overall comparison by level, commodity, and model. Use `ml_candidate_win_rates.csv` for paired series-level comparisons against Naive, Linear Regression, and the validation-selected model.
-
-**Production remains unchanged.** This experiment only evaluates candidates. It does not replace the production model artifacts or modify `forecast_integrated.py`. Do not deploy a candidate until its performance has been reviewed and a separate deployment change is deliberately approved.
